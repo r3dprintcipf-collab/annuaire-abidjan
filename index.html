@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire Abidjan - Établissements et Commerces</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f7f6; color: #333; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: #0284c7; }
+        .search-box { width: 100%; max-width: 500px; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 0 auto 20px auto; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .card h3 { margin-top: 0; color: #0f172a; }
+        .card ul { padding-left: 20px; margin-bottom: 0; font-size: 14px; color: #555; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Annuaire d'Abidjan</h1>
+        <p>Trouvez tous les commerces et services de la ville en un clic</p>
+        <input type="text" class="search-box" placeholder="Que recherchez-vous ? (ex: quincaillerie, pharmacie...)">
+    </header>
+
+    <main class="grid" id="categories-container">
+        <!-- Les catégories s'afficheront ici -->
+    </main>
+
+    <script>
+        fetch('categories.json')
+            .then(response => response.json())
+            .then(data => {
+                const container = document.getElementById('categories-container');
+                data.categories.forEach(cat => {
+                    let card = document.createElement('div');
+                    card.className = 'card';
+                    card.innerHTML = `
+                        <h3>${cat.nom}</h3>
+                        <ul>
+                            ${cat.sous_categories.map(sub => `<li>${sub}</li>`).join('')}
+                        </ul>
+                    `;
+                    container.appendChild(card);
+                });
+            });
+    </script>
+
+</body>
+</html>
