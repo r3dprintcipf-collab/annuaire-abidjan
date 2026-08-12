@@ -1,11 +1,11 @@
 [
   {
     "id": 1,
-    "nom": "Carrefour Marcory",
+    "nom": "Carrefour Marcory (Playce)",
     "categorie_id": "alimentation",
     "sous_categorie": "Hypermarchés et Supermarchés",
     "commune": "Marcory",
-    "adresse": "Boulevard VGE, Centre Commercial Playce",
+    "adresse": "Boulevard VGE",
     "telephone": "+225 27 21 23 45 67",
     "whatsapp": "2250000000000"
   },
@@ -21,16 +21,106 @@
   },
   {
     "id": 3,
-    "nom": "Fnac Cap Sud",
-    "categorie_id": "informatique",
-    "sous_categorie": "Matériel informatique",
-    "commune": "Marcory",
-    "adresse": "Boulevard VGE, Centre Commercial Cap Sud",
-    "telephone": "+225 27 21 21 21 21",
-    "whatsapp": ""
+    "nom": "Supérette Mini-Prix Yopougon",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Épiceries de quartier",
+    "commune": "Yopougon",
+    "adresse": "Maroc Extension",
+    "telephone": "+225 07 44 55 66 77",
+    "whatsapp": "2250744556677"
   },
   {
     "id": 4,
+    "nom": "Échoppe Alimentaire Tonton Moussa",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Épiceries de quartier",
+    "commune": "Abobo",
+    "adresse": "Agboville Route, Carrefour Samaké",
+    "telephone": "+225 05 01 12 23 34",
+    "whatsapp": ""
+  },
+  {
+    "id": 5,
+    "nom": "Boulangerie Pâtisserie Paul",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Boulangeries et Pâtisseries",
+    "commune": "Cocody",
+    "adresse": "Riviera Golf",
+    "telephone": "+225 27 22 49 10 10",
+    "whatsapp": ""
+  },
+  {
+    "id": 6,
+    "nom": "Pain d'Or Boulangerie de Quartier",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Boulangeries et Pâtisseries",
+    "commune": "Koumassi",
+    "adresse": "Grand Campement",
+    "telephone": "+225 27 21 36 50 50",
+    "whatsapp": ""
+  },
+  {
+    "id": 7,
+    "nom": "Caviste La Maison du Vin",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Cavistes",
+    "commune": "Marcory",
+    "adresse": "Zone 4, Rue Pierre et Marie Curie",
+    "telephone": "+225 27 21 35 70 80",
+    "whatsapp": ""
+  },
+  {
+    "id": 8,
+    "nom": "Dépôt de Boissons Ivoire Express",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Dépôts de boissons",
+    "commune": "Adjamé",
+    "adresse": "22 Logements",
+    "telephone": "+225 07 88 99 00 11",
+    "whatsapp": "2250788990011"
+  },
+  {
+    "id": 9,
+    "nom": "Boucherie Moderne de Biétry",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Boucheries et Charcuteries",
+    "commune": "Marcory",
+    "adresse": "Biétry, Boulevard de Marseille",
+    "telephone": "+225 27 21 35 12 13",
+    "whatsapp": ""
+  },
+  {
+    "id": 10,
+    "nom": "Poissonnerie du Port",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Poissonneries",
+    "commune": "Treichville",
+    "adresse": "Avenue 16",
+    "telephone": "+225 27 21 24 33 44",
+    "whatsapp": ""
+  },
+  {
+    "id": 11,
+    "nom": "Marché de gros d'Adjamé",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Marchés traditionnels",
+    "commune": "Adjamé",
+    "adresse": "Centre d'Adjamé",
+    "telephone": "+225 27 20 37 00 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 12,
+    "nom": "Marché de Treichville (Arsel)",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Marchés traditionnels",
+    "commune": "Treichville",
+    "adresse": "Avenue 21",
+    "telephone": "+225 27 21 24 11 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 13,
     "nom": "Boutique Woodin",
     "categorie_id": "mode",
     "sous_categorie": "Prêt-à-porter",
@@ -40,17 +130,127 @@
     "whatsapp": "2250102030405"
   },
   {
-    "id": 5,
+    "id": 14,
+    "nom": "Friperie Populaire Adjamé",
+    "categorie_id": "mode",
+    "sous_categorie": "Friperies",
+    "commune": "Adjamé",
+    "adresse": "Près de la Liberté",
+    "telephone": "+225 05 01 02 03 04",
+    "whatsapp": ""
+  },
+  {
+    "id": 15,
+    "nom": "Maroquinerie Artisanale Abidjan",
+    "categorie_id": "mode",
+    "sous_categorie": "Maroquinerie",
+    "commune": "Treichville",
+    "adresse": "Village Artisanal",
+    "telephone": "+225 07 08 09 10 11",
+    "whatsapp": "2250708091011"
+  },
+  {
+    "id": 16,
+    "nom": "Bijouterie Joaillerie Centrale",
+    "categorie_id": "mode",
+    "sous_categorie": "Bijouteries",
+    "commune": "Le Plateau",
+    "adresse": "Rue du Commerce",
+    "telephone": "+225 27 20 21 55 66",
+    "whatsapp": ""
+  },
+  {
+    "id": 17,
+    "nom": "Atelier de Couture Styliste Chic",
+    "categorie_id": "mode",
+    "sous_categorie": "Ateliers de couture",
+    "commune": "Cocody",
+    "adresse": "Riviera 2",
+    "telephone": "+225 07 59 60 61 62",
+    "whatsapp": "2250759606162"
+  },
+  {
+    "id": 18,
+    "nom": "Mercerie des Petites Choses",
+    "categorie_id": "mode",
+    "sous_categorie": "Merceries",
+    "commune": "Adjamé",
+    "adresse": "Marché Central",
+    "telephone": "+225 05 55 66 77 88",
+    "whatsapp": ""
+  },
+  {
+    "id": 19,
+    "nom": "Fnac Cap Sud",
+    "categorie_id": "informatique",
+    "sous_categorie": "Matériel informatique",
+    "commune": "Marcory",
+    "adresse": "Boulevard VGE, Cap Sud",
+    "telephone": "+225 27 21 21 21 21",
+    "whatsapp": ""
+  },
+  {
+    "id": 20,
+    "nom": "Boutique Téléphonie Express",
+    "categorie_id": "informatique",
+    "sous_categorie": "Téléphones mobiles",
+    "commune": "Adjamé",
+    "adresse": "Forum des Marchés",
+    "telephone": "+225 05 45 46 47 48",
+    "whatsapp": "2250545464748"
+  },
+  {
+    "id": 21,
+    "nom": "Cybercafé Le Net Rapide",
+    "categorie_id": "informatique",
+    "sous_categorie": "Cybercafés et coworking",
+    "commune": "Yopougon",
+    "adresse": "Sogefhia",
+    "telephone": "+225 01 02 03 04 05",
+    "whatsapp": ""
+  },
+  {
+    "id": 22,
     "nom": "Quincaillerie Moderne d'Adjamé",
     "categorie_id": "maison",
     "sous_categorie": "Quincailleries",
     "commune": "Adjamé",
-    "adresse": "Marché Forum / Près de la gare routière",
+    "adresse": "Gare routière",
     "telephone": "+225 27 20 37 88 99",
     "whatsapp": "2250708091011"
   },
   {
-    "id": 6,
+    "id": 23,
+    "nom": "Quincaillerie de Quartier Yop",
+    "categorie_id": "maison",
+    "sous_categorie": "Quincailleries",
+    "commune": "Yopougon",
+    "adresse": "Sideci Carrefour",
+    "telephone": "+225 07 12 34 56 78",
+    "whatsapp": "2250712345678"
+  },
+  {
+    "id": 24,
+    "nom": "Batimat Côte d'Ivoire",
+    "categorie_id": "maison",
+    "sous_categorie": "Matériaux de construction",
+    "commune": "Treichville",
+    "adresse": "Boulevard VGE",
+    "telephone": "+225 27 21 25 10 10",
+    "whatsapp": ""
+  },
+  {
+    "id": 25,
+    "nom": "Décoration Intérieur Home Design",
+    "categorie_id": "maison",
+    "sous_categorie": "Décoration d'intérieur",
+    "commune": "Cocody",
+    "adresse": "Angré 8ème Tranche",
+    "telephone": "+225 27 22 50 80 90",
+    "whatsapp": "2252722508090"
+  },
+  {
+    "id": 26,
     "nom": "Pharmacie du Plateau",
     "categorie_id": "sante",
     "sous_categorie": "Pharmacies et Parapharmacies",
@@ -60,19 +260,193 @@
     "whatsapp": ""
   },
   {
-    "id": 7,
+    "id": 27,
+    "nom": "Pharmacie des Deux Plateaux",
+    "categorie_id": "sante",
+    "sous_categorie": "Pharmacies et Parapharmacies",
+    "commune": "Cocody",
+    "adresse": "Boulevard Latrille",
+    "telephone": "+225 27 22 41 55 66",
+    "whatsapp": ""
+  },
+  {
+    "id": 28,
+    "nom": "Pharmacie Sainte Cecile",
+    "categorie_id": "sante",
+    "sous_categorie": "Pharmacies et Parapharmacies",
+    "commune": "Cocody",
+    "adresse": "Boulevard des Martyrs",
+    "telephone": "+225 27 22 42 11 11",
+    "whatsapp": ""
+  },
+  {
+    "id": 29,
+    "nom": "Institut de Beauté Glamour",
+    "categorie_id": "sante",
+    "sous_categorie": "Instituts de beauté",
+    "commune": "Marcory",
+    "adresse": "Zone 4",
+    "telephone": "+225 07 11 22 33 44",
+    "whatsapp": "2250711223344"
+  },
+  {
+    "id": 30,
+    "nom": "Salon de Coiffure Frère Taph",
+    "categorie_id": "sante",
+    "sous_categorie": "Salons de coiffure et barbiers",
+    "commune": "Abobo",
+    "adresse": "Banco",
+    "telephone": "+225 05 22 33 44 55",
+    "whatsapp": ""
+  },
+  {
+    "id": 31,
     "nom": "Garage Mécanique Expert Yopougon",
     "categorie_id": "automobile",
     "sous_categorie": "Garages mécaniques",
     "commune": "Yopougon",
-    "adresse": "Quartier Maroc, Route principale",
+    "adresse": "Quartier Maroc",
     "telephone": "+225 07 05 06 07 08",
     "whatsapp": "2250705060708"
   },
   {
-    "id": 8,
+    "id": 32,
+    "nom": "Station-Service TotalEnergies VGE",
+    "categorie_id": "automobile",
+    "sous_categorie": "Stations-service",
+    "commune": "Marcory",
+    "adresse": "Boulevard VGE",
+    "telephone": "+225 27 21 26 00 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 33,
+    "nom": "Station Shell Deux Plateaux",
+    "categorie_id": "automobile",
+    "sous_categorie": "Stations-service",
+    "commune": "Cocody",
+    "adresse": "Boulevard Latrille",
+    "telephone": "+225 27 22 41 00 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 34,
+    "nom": "Station Oilyia Abobo",
+    "categorie_id": "automobile",
+    "sous_categorie": "Stations-service",
+    "commune": "Abobo",
+    "adresse": "Route Nationale",
+    "telephone": "+225 27 24 39 00 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 35,
+    "nom": "Vente Pièces Détachées Auto Abobo",
+    "categorie_id": "automobile",
+    "sous_categorie": "Pièces détachées",
+    "commune": "Abobo",
+    "adresse": "Gare Samaké",
+    "telephone": "+225 05 99 88 77 66",
+    "whatsapp": ""
+  },
+  {
+    "id": 36,
+    "nom": "Lavage Auto Pro Express",
+    "categorie_id": "automobile",
+    "sous_categorie": "Lavage auto",
+    "commune": "Cocody",
+    "adresse": "Riviera 3",
+    "telephone": "+225 07 33 22 11 00",
+    "whatsapp": "2250733221100"
+  },
+  {
+    "id": 37,
     "nom": "Librairie de France",
     "categorie_id": "culture",
     "sous_categorie": "Librairies et papeteries",
     "commune": "Le Plateau",
-    "adresse": "Avenue
+    "adresse": "Avenue Houphouët-Boigny",
+    "telephone": "+225 27 20 20 69 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 38,
+    "nom": "Papeterie de Quartier Adjamé",
+    "categorie_id": "culture",
+    "sous_categorie": "Librairies et papeteries",
+    "commune": "Adjamé",
+    "adresse": "Près de la Mairie",
+    "telephone": "+225 01 44 33 22 11",
+    "whatsapp": ""
+  },
+  {
+    "id": 39,
+    "nom": "Salle de Sport Fitness Park",
+    "categorie_id": "culture",
+    "sous_categorie": "Articles de sport",
+    "commune": "Marcory",
+    "adresse": "Playce Marcory",
+    "telephone": "+225 27 21 23 00 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 40,
+    "nom": "Imprimerie Express Abidjan",
+    "categorie_id": "services",
+    "sous_categorie": "Imprimeries",
+    "commune": "Le Plateau",
+    "adresse": "Avenue Marchand",
+    "telephone": "+225 27 20 21 44 55",
+    "whatsapp": "2250712345678"
+  },
+  {
+    "id": 41,
+    "nom": "Pressing Ecologique 7sur7",
+    "categorie_id": "services",
+    "sous_categorie": "Pressings",
+    "commune": "Cocody",
+    "adresse": "Riviera Palmeraie",
+    "telephone": "+225 01 55 44 33 22",
+    "whatsapp": "2250155443322"
+  },
+  {
+    "id": 42,
+    "nom": "Pressing Traditionnel Abobo",
+    "categorie_id": "services",
+    "sous_categorie": "Pressings",
+    "commune": "Abobo",
+    "adresse": "Marché d'Abobo",
+    "telephone": "+225 05 11 22 33 44",
+    "whatsapp": ""
+  },
+  {
+    "id": 43,
+    "nom": "Agence Immobilière Abidjan Logement",
+    "categorie_id": "services",
+    "sous_categorie": "Immobilier",
+    "commune": "Cocody",
+    "adresse": "Deux Plateaux Vallons",
+    "telephone": "+225 27 22 51 30 40",
+    "whatsapp": "2252722513040"
+  },
+  {
+    "id": 44,
+    "nom": "Cordonnerie Moderne",
+    "categorie_id": "services",
+    "sous_categorie": "Cordonnerie",
+    "commune": "Treichville",
+    "adresse": "Avenue 8",
+    "telephone": "+225 07 99 00 11 22",
+    "whatsapp": ""
+  },
+  {
+    "id": 45,
+    "nom": "Serrurerie Minute Abidjan",
+    "categorie_id": "services",
+    "sous_categorie": "Serrurerie",
+    "commune": "Marcory",
+    "adresse": "Boulevard Houphouët-Boigny",
+    "telephone": "+225 05 77 88 99 00",
+    "whatsapp": "2250577889900"
+  }
+]
