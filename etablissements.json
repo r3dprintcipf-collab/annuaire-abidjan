@@ -1,0 +1,32 @@
+[
+  {
+    "id": 1,
+    "nom": "Carrefour Marcory",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Hypermarchés et Supermarchés",
+    "commune": "Marcory",
+    "adresse": "Boulevard VGE, Centre Commercial Playce",
+    "telephone": "+225 27 21 23 45 67",
+    "whatsapp": "2250000000000"
+  },
+  {
+    "id": 2,
+    "nom": "Fnac Cap Sud",
+    "categorie_id": "informatique",
+    "sous_categorie": "Matériel informatique",
+    "commune": "Marcory",
+    "adresse": "Boulevard VGE, Centre Commercial Cap Sud",
+    "telephone": "+225 27 21 21 21 21",
+    "whatsapp": ""
+  },
+  {
+    "id": 3,
+    "nom": "Boutique Woodin",
+    "categorie_id": "mode",
+    "sous_categorie": "Prêt-à-porter",
+    "commune": "Le Plateau",
+    "adresse": "Avenue Chardy",
+    "telephone": "+225 27 20 20 20 20",
+    "whatsapp": "2250102030405"
+  }
+]
