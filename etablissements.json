@@ -11,6 +11,16 @@
   },
   {
     "id": 2,
+    "nom": "Supermarché Prosuma / Bonprix",
+    "categorie_id": "alimentation",
+    "sous_categorie": "Hypermarchés et Supermarchés",
+    "commune": "Cocody",
+    "adresse": "Deux Plateaux, Boulevard Latrille",
+    "telephone": "+225 27 22 40 00 00",
+    "whatsapp": ""
+  },
+  {
+    "id": 3,
     "nom": "Fnac Cap Sud",
     "categorie_id": "informatique",
     "sous_categorie": "Matériel informatique",
@@ -20,7 +30,7 @@
     "whatsapp": ""
   },
   {
-    "id": 3,
+    "id": 4,
     "nom": "Boutique Woodin",
     "categorie_id": "mode",
     "sous_categorie": "Prêt-à-porter",
@@ -28,5 +38,41 @@
     "adresse": "Avenue Chardy",
     "telephone": "+225 27 20 20 20 20",
     "whatsapp": "2250102030405"
-  }
-]
+  },
+  {
+    "id": 5,
+    "nom": "Quincaillerie Moderne d'Adjamé",
+    "categorie_id": "maison",
+    "sous_categorie": "Quincailleries",
+    "commune": "Adjamé",
+    "adresse": "Marché Forum / Près de la gare routière",
+    "telephone": "+225 27 20 37 88 99",
+    "whatsapp": "2250708091011"
+  },
+  {
+    "id": 6,
+    "nom": "Pharmacie du Plateau",
+    "categorie_id": "sante",
+    "sous_categorie": "Pharmacies et Parapharmacies",
+    "commune": "Le Plateau",
+    "adresse": "Avenue Lamblin",
+    "telephone": "+225 27 20 22 12 34",
+    "whatsapp": ""
+  },
+  {
+    "id": 7,
+    "nom": "Garage Mécanique Expert Yopougon",
+    "categorie_id": "automobile",
+    "sous_categorie": "Garages mécaniques",
+    "commune": "Yopougon",
+    "adresse": "Quartier Maroc, Route principale",
+    "telephone": "+225 07 05 06 07 08",
+    "whatsapp": "2250705060708"
+  },
+  {
+    "id": 8,
+    "nom": "Librairie de France",
+    "categorie_id": "culture",
+    "sous_categorie": "Librairies et papeteries",
+    "commune": "Le Plateau",
+    "adresse": "Avenue
