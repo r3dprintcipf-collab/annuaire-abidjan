@@ -3,6 +3,142 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Répertoire Général des Établissements d'Abidjan</title>
+    <style>
+        body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
+        h1 { text-align: center; color: #333; margin-bottom: 20px; }
+        
+        /* Barre de recherche et filtres */
+        .search-container { max-width: 600px; margin: 0 auto 30px auto; display: flex; gap: 10px; }
+        .search-container input { flex: 1; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; outline: none; }
+        .search-container input:focus { border-color: #0056b3; box-shadow: 0 0 5px rgba(0,86,179,0.2); }
+
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 15px; max-width: 1200px; margin: 0 auto; }
+        
+        /* Style de la carte établissement */
+        .card { background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 5px rgba(0,0,0,0.1); cursor: pointer; transition: transform 0.2s, box-shadow 0.2s; }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 4px 10px rgba(0,0,0,0.15); }
+        .card h3 { margin: 0 0 10px 0; font-size: 18px; color: #0056b3; }
+        .card p { margin: 5px 0; color: #555; font-size: 14px; }
+        .card .phone { color: #28a745; font-weight: bold; }
+
+        /* Style de la Fenêtre Pop-up */
+        .modal { display: none; position: fixed; z-index: 1000; left: 0; top: 0; width: 100%; height: 100%; background-color: rgba(0,0,0,0.5); backdrop-filter: blur(3px); align-items: center; justify-content: center; }
+        .modal-content { background: #fff; width: 90%; max-width: 500px; padding: 30px; border-radius: 12px; box-shadow: 0 5px 15px rgba(0,0,0,0.3); position: relative; animation: fadeIn 0.3s ease; }
+        .close-btn { position: absolute; top: 15px; right: 20px; font-size: 24px; cursor: pointer; color: #aaa; }
+        .close-btn:hover { color: #000; }
+        
+        /* Contenu de la modale */
+        .modal-content h2 { margin-top: 0; color: #0056b3; border-bottom: 2px solid #f0f0f0; padding-bottom: 10px; }
+        .modal-info { margin: 15px 0; font-size: 15px; color: #444; line-height: 1.5; }
+        .modal-info strong { color: #111; display: inline-block; width: 110px; }
+        
+        @keyframes fadeIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <h1>Répertoire des Établissements d'Abidjan</h1>
+    
+    <!-- Barre de Recherche -->
+    <div class="search-container">
+        <input type="text" id="searchInput" placeholder="Rechercher un établissement, un quartier, un secteur..." onkeyup="filterEtablissements()">
+    </div>
+
+    <div class="grid-container" id="cardsContainer"></div>
+
+    <!-- Structure de la Fenêtre Pop-up -->
+    <div id="companyModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <h2 id="modalTitle">Nom de l'établissement</h2>
+            <p class="modal-info"><strong>Localisation :</strong> <span id="modalLoc"></span></p>
+            <p class="modal-info"><strong>Téléphone :</strong> <span id="modalTel"></span></p>
+            <p class="modal-info"><strong>Descriptif :</strong> <br><span id="modalDesc"></span></p>
+        </div>
+    </div>
+
+    <script>
+        const etablissements = [
+            { nom: "3B CONSTRUCTION", loc: "Cocody, Abidjan", tel: "+225 27 22 00 00 01", desc: "Entreprise spécialisée dans le bâtiment et les travaux publics (BTP)." },
+            { nom: "ABB CI", loc: "Treichville, Abidjan", tel: "+225 27 21 24 50 00", desc: "Spécialiste des technologies d'électricité, d'automatismes industriels et de réseaux." },
+            { nom: "ABIDJAN CABLES", loc: "Yopougon, Abidjan", tel: "+225 27 23 46 00 00", desc: "Unité industrielle de fabrication de câbles électriques et conducteurs." },
+            { nom: "ABIDJAN TERMINAL", loc: "Port-Bouët (Vridi), Abidjan", tel: "+225 27 21 21 23 00", desc: "Concessionnaire et opérateur du terminal à conteneurs du Port Autonome d'Abidjan." },
+            { nom: "AGRIVET", loc: "Marcory, Abidjan", tel: "+225 27 21 26 00 00", desc: "Entreprise active dans les industries agro-vétérinaires et la santé animale." },
+            { nom: "AIR LIQUIDE COTE D'IVOIRE", loc: "Yopougon (Zone Industrielle), Abidjan", tel: "+225 27 23 46 56 30", desc: "Production et commercialisation de gaz industriels et médicaux." },
+            { nom: "ALIOS FINANCE", loc: "Le Plateau, Abidjan", tel: "+225 27 20 21 30 00", desc: "Établissement financier spécialisé dans le crédit-bail et le financement des entreprises." },
+            { nom: "ATLANTIQUE PHARMA", loc: "Yopougon, Abidjan", tel: "+225 27 23 50 00 00", desc: "Industrie pharmaceutique locale dédiée à la production de médicaments." },
+            { nom: "AXA COTE D'IVOIRE", loc: "Le Plateau, Abidjan", tel: "+225 27 20 20 28 50", desc: "Compagnie d'assurances proposant des solutions de protection et de prévoyance." },
+            { nom: "BATIEC", loc: "Cocody, Abidjan", tel: "+225 27 22 40 00 00", desc: "Entreprise de construction, génie civil et BTP." },
+            { nom: "BERMABO", loc: "Anyama, Abidjan", tel: "+225 27 23 37 00 00", desc: "Industrie spécialisée dans la transformation et le travail du bois." },
+            { nom: "BERNABE COTE D'IVOIRE", loc: "Treichville, Abidjan", tel: "+225 27 21 21 69 00", desc: "Distribution de matériaux de construction, quincaillerie et outillage." },
+            { nom: "BICICI", loc: "Le Plateau, Abidjan", tel: "+225 27 20 20 16 16", desc: "Banque commerciale offrant des services bancaires complets." },
+            { nom: "BOLLORE AFRICA LOGISTICS / AGL", loc: "Port-Bouët, Abidjan", tel: "+225 27 21 22 71 00", desc: "Acteur de la logistique globale, du transport et de la manutention portuaire." },
+            { nom: "BOUYGUES BATIMENT INTERNATIONAL CI", loc: "Le Plateau, Abidjan", tel: "+225 27 20 30 00 00", desc: "Réalisation de grands projets de construction et d'infrastructures." },
+            { nom: "CACAO CITADELLE", loc: "Yopougon, Abidjan", tel: "+225 27 23 45 00 00", desc: "Unité de transformation et de valorisation du cacao." },
+            { nom: "CAFE CACAO CI", loc: "Le Plateau, Abidjan", tel: "+225 27 20 22 00 00", desc: "Société de négoce et d'exportation de matières premières agricoles." },
+            { nom: "CAMI COTE D'IVOIRE", loc: "Marcory, Abidjan", tel: "+225 27 21 25 00 00", desc: "Concessionnaire automobile et commercialisation de véhicules." },
+            { nom: "CFAO MOTORS CI", loc: "Treichville (VGE), Abidjan", tel: "+225 27 21 21 33 00", desc: "Distribution de véhicules neufs et pièces de rechange." },
+            { nom: "CIE (Compagnie Ivoirienne d'Électricité)", loc: "Treichville, Abidjan", tel: "+225 27 21 23 33 33", desc: "Production, transport et distribution d'électricité en Côte d'Ivoire." }
+        ];
+
+        function afficherListe(data) {
+            const container = document.getElementById('cardsContainer');
+            container.innerHTML = '';
+            
+            data.forEach(item => {
+                const card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => openModal(item.nom, item.loc, item.tel, item.desc);
+                card.innerHTML = `
+                    <h3>${item.nom}</h3>
+                    <p>📍 ${item.loc}</p>
+                    <p class="phone">📞 ${item.tel}</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Fonction de filtrage en temps réel via la barre de recherche
+        function filterEtablissements() {
+            const query = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = etablissements.filter(item => 
+                item.nom.toLowerCase().includes(query) || 
+                item.loc.toLowerCase().includes(query) || 
+                item.desc.toLowerCase().includes(query)
+            );
+            afficherListe(filtered);
+        }
+
+        function openModal(name, loc, tel, desc) {
+            document.getElementById('modalTitle').innerText = name;
+            document.getElementById('modalLoc').innerText = loc;
+            document.getElementById('modalTel').innerText = tel;
+            document.getElementById('modalDesc').innerText = desc;
+            document.getElementById('companyModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('companyModal').style.display = 'none';
+        }
+
+        window.onclick = function(event) {
+            var modal = document.getElementById('companyModal');
+            if (event.target == modal) {
+                modal.style.display = 'none';
+            }
+        }
+
+        // Affichage initial au chargement de la page
+        afficherListe(etablissements);
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Répertoire Général des 195 Établissements d'Abidjan</title>
     <style>
         body { font-family: Arial, sans-serif; background: #f4f7f6; margin: 0; padding: 20px; }
