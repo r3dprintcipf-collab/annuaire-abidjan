@@ -59,6 +59,423 @@
         /* Contenu principal */
         .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px 20px; }
 
+        /* Bouton d'ajout proactif */
+        .action-banner {
+            background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+            border: 1px solid #bfdbfe;
+            padding: 20px;
+            border-radius: 16px;
+            text-align: center;
+            margin-bottom: 40px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 10px;
+        }
+        .action-banner h3 { margin: 0; color: #1e40af; font-size: 1.2rem; }
+        .action-banner p { margin: 0; color: #3b82f6; font-size: 14px; }
+        .btn-ajouter {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        .btn-ajouter:hover { background: var(--primary-dark); }
+
+        /* Grille des catégories */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .card { 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color);
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 12px 20px -3px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+        .card h3 { margin: 0 0 8px 0; color: var(--text-main); font-size: 1.25rem; font-weight: 600; }
+        .card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+        /* Modal d'ajout de commerce */
+        #modal-ajout {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.6);
+            z-index: 1000;
+            justify-content: center;
+            align-items: center;
+        }
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 16px;
+            width: 100%;
+            max-width: 500px;
+            box-shadow: 0 20px 25px -5px rgba(0,0,0,0.2);
+            box-sizing: border-box;
+            position: relative;
+        }
+        .modal-content h3 { margin-top: 0; color: var(--text-main); }
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; font-size: 13px; font-weight: 600; margin-bottom: 5px; color: var(--text-main); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 10px; border: 1px solid var(--border-color); border-radius: 8px; font-size: 14px; box-sizing: border-box;
+        }
+        .modal-buttons { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+        .btn-annuler { background: #e2e8f0; color: var(--text-main); border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; }
+        .btn-valider { background: #22c55e; color: white; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-weight: 600; }
+
+        /* Vue Établissements */
+        #etablissements-section { display: none; }
+        .nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+        .btn-retour { 
+            background: white; 
+            color: var(--text-main); 
+            border: 1px solid var(--border-color); 
+            padding: 10px 18px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-retour:hover { background: #f1f5f9; }
+        
+        .liste-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .etablissement-card { 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .etablissement-card h4 { margin: 0 0 12px 0; color: var(--text-main); font-size: 1.2rem; }
+        .etablissement-card p { margin: 6px 0; font-size: 14px; color: var(--text-muted); }
+        
+        .badge { 
+            background: #eff6ff; 
+            color: var(--primary); 
+            padding: 4px 10px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 500;
+            display: inline-block; 
+            margin-bottom: 14px; 
+        }
+        .btn-whatsapp { 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #22c55e; 
+            color: white; 
+            padding: 10px 16px; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            font-weight: 600; 
+            margin-top: 16px; 
+            transition: background 0.2s;
+        }
+        .btn-whatsapp:hover { background: #16a34a; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Annuaire Abidjan</h1>
+        <p>Trouvez les meilleurs commerces, entreprises et services de la ville</p>
+        <div class="search-container">
+            <input type="text" id="search-input" class="search-box" placeholder="Rechercher un commerce, une échoppe, une commune..." oninput="filtrerRecherche()">
+        </div>
+    </header>
+
+    <div class="container">
+        
+        <!-- Bannière d'appel à l'action pour référencer sa boutique -->
+        <div class="action-banner">
+            <h3>Vous possédez un commerce, une échoppe ou une entreprise à Abidjan ?</h3>
+            <p>Ajoutez votre établissement en quelques clics pour le rendre visible à des milliers d'utilisateurs.</p>
+            <button class="btn-ajouter" onclick="ouvrirModal()">+ Référencer mon établissement</button>
+        </div>
+
+        <!-- Vue 1 : Les Catégories -->
+        <main class="grid" id="categories-container"></main>
+
+        <!-- Vue 2 : Les Établissements -->
+        <section id="etablissements-section">
+            <div class="nav-bar">
+                <button class="btn-retour" onclick="retourCategories()">← Retour aux catégories</button>
+                <h2 id="titre-categorie-active" style="margin:0; font-size: 1.5rem;">Établissements</h2>
+            </div>
+            <div class="liste-grid" id="liste-etablissements"></div>
+        </section>
+    </div>
+
+    <!-- Modal d'ajout -->
+    <div id="modal-ajout">
+        <div class="modal-content">
+            <h3>Ajouter votre commerce</h3>
+            <div class="form-group">
+                <label>Nom de l'établissement</label>
+                <input type="text" id="nouveau-nom" placeholder="Ex: Épicerie Bonne Grâce">
+            </div>
+            <div class="form-group">
+                <label>Catégorie</label>
+                <select id="nouveau-cat">
+                    <option value="alimentation">Alimentation et Boissons</option>
+                    <option value="mode">Mode et Habillement</option>
+                    <option value="informatique">Informatique et High-Tech</option>
+                    <option value="maison">Maison et Bricolage</option>
+                    <option value="sante">Santé et Beauté</option>
+                    <option value="automobile">Automobile et Transport</option>
+                    <option value="culture">Culture et Loisirs</option>
+                    <option value="services">Services divers</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Commune</label>
+                <input type="text" id="nouveau-commune" placeholder="Ex: Yopougon, Cocody, Adjamé...">
+            </div>
+            <div class="form-group">
+                <label>Adresse / Quartier précis</label>
+                <input type="text" id="nouveau-adresse" placeholder="Ex: Sideci Carrefour Principal">
+            </div>
+            <div class="form-group">
+                <label>Téléphone / WhatsApp</label>
+                <input type="text" id="nouveau-tel" placeholder="Ex: +225 07 00 00 00 00">
+            </div>
+            <div class="modal-buttons">
+                <button class="btn-annuler" onclick="fermerModal()">Annuler</button>
+                <button class="btn-valider" onclick="ajouterEtablissementLocal()">Publier</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let dataCategories = [];
+        let dataEtablissements = [];
+
+        Promise.all([
+            fetch('categories.json').then(res => res.json()),
+            fetch('etablissements.json').then(res => res.json())
+        ]).then(([catData, etabData]) => {
+            dataCategories = catData.categories;
+            dataEtablissements = etabData;
+            
+            // Charger aussi les ajouts locaux si existants
+            const ajoutsLocaux = JSON.parse(localStorage.getItem('mes_etablissements') || '[]');
+            dataEtablissements = [...ajoutsLocaux, ...dataEtablissements];
+
+            afficherCategories(dataCategories);
+        });
+
+        function afficherCategories(categories) {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = '';
+            categories.forEach(cat => {
+                let card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => afficherEtablissementsParCategorie(cat.id, cat.nom);
+                card.innerHTML = `
+                    <h3>${cat.nom}</h3>
+                    <p>${cat.sous_categories.length} sous-catégories disponibles</p>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function afficherEtablissementsParCategorie(categorieId, categorieNom) {
+            document.getElementById('categories-container').style.display = 'none';
+            document.getElementById('etablissements-section').style.display = 'block';
+            document.querySelector('.action-banner').style.display = 'none';
+            document.getElementById('titre-categorie-active').innerText = categorieNom;
+
+            const filtrés = dataEtablissements.filter(e => e.categorie_id === categorieId);
+            afficherListeEtablissements(filtrés);
+        }
+
+        function afficherListeEtablissements(filtrés) {
+            const liste = document.getElementById('liste-etablissements');
+            liste.innerHTML = '';
+
+            if (filtrés.length === 0) {
+                liste.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 40px 0;">Aucun établissement trouvé.</p>';
+                return;
+            }
+
+            filtrés.forEach(e => {
+                let cleanPhone = e.telephone ? e.telephone.replace(/[^0-9]/g, '') : '';
+                let btnWhatsApp = cleanPhone ? `<a href="https://wa.me/${cleanPhone}" target="_blank" class="btn-whatsapp">💬 Discuter sur WhatsApp</a>` : '';
+                liste.innerHTML += `
+                    <div class="etablissement-card">
+                        <div>
+                            <h4>${e.nom}</h4>
+                            <span class="badge">${e.commune}</span>
+                            <p>📍 <strong>Adresse :</strong> ${e.adresse}</p>
+                            <p>📞 <strong>Tél :</strong> ${e.telephone || 'Non renseigné'}</p>
+                        </div>
+                        ${btnWhatsApp}
+                    </div>
+                `;
+            });
+        }
+
+        function filtrerRecherche() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            
+            if (query === '') {
+                retourCategories();
+                return;
+            }
+
+            document.getElementById('categories-container').style.display = 'none';
+            document.getElementById('etablissements-section').style.display = 'block';
+            document.querySelector('.action-banner').style.display = 'none';
+            document.getElementById('titre-categorie-active').innerText = `Résultats pour "${query}"`;
+
+            const resultats = dataEtablissements.filter(e => 
+                e.nom.toLowerCase().includes(query) ||
+                e.commune.toLowerCase().includes(query) ||
+                (e.sous_categorie && e.sous_categorie.toLowerCase().includes(query)) ||
+                e.adresse.toLowerCase().includes(query)
+            );
+
+            afficherListeEtablissements(resultats);
+        }
+
+        function retourCategories() {
+            document.getElementById('search-input').value = '';
+            document.getElementById('categories-container').style.display = 'grid';
+            document.getElementById('etablissements-section').style.display = 'none';
+            document.querySelector('.action-banner').style.display = 'flex';
+        }
+
+        function ouvrirModal() {
+            document.getElementById('modal-ajout').style.display = 'flex';
+        }
+
+        function fermerModal() {
+            document.getElementById('modal-ajout').style.display = 'none';
+        }
+
+        function ajouterEtablissementLocal() {
+            const nom = document.getElementById('nouveau-nom').value.trim();
+            const categorie_id = document.getElementById('nouveau-cat').value;
+            const commune = document.getElementById('nouveau-commune').value.trim();
+            const adresse = document.getElementById('nouveau-adresse').value.trim();
+            const telephone = document.getElementById('nouveau-tel').value.trim();
+
+            if (!nom || !commune) {
+                alert('Veuillez remplir au moins le nom et la commune.');
+                return;
+            }
+
+            const nouveauCommerce = {
+                id: Date.now(),
+                nom: nom,
+                categorie_id: categorie_id,
+                sous_categorie: 'Commerce local',
+                commune: commune,
+                adresse: adresse || 'Abidjan',
+                telephone: telephone,
+                whatsapp: telephone
+            };
+
+            let ajoutsLocaux = JSON.parse(localStorage.getItem('mes_etablissements') || '[]');
+            ajoutsLocaux.unshift(nouveauCommerce);
+            localStorage.setItem('mes_etablissements', JSON.stringify(ajoutsLocaux));
+
+            dataEtablissements.unshift(nouveauCommerce);
+            fermerModal();
+            alert('Votre établissement a été ajouté avec succès !');
+            
+            // Réinitialiser le formulaire
+            document.getElementById('nouveau-nom').value = '';
+            document.getElementById('nouveau-commune').value = '';
+            document.getElementById('nouveau-adresse').value = '';
+            document.getElementById('nouveau-tel').value = '';
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire Abidjan - La référence des commerces et services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: var(--bg-color); 
+            color: var(--text-main); 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        header { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        header h1 { margin: 0 0 10px 0; font-size: 2.2rem; font-weight: 700; }
+        header p { margin: 0 0 30px 0; color: #94a3b8; font-size: 1.1rem; }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-box { 
+            width: 100%; 
+            padding: 16px 20px; 
+            font-size: 16px; 
+            border: none; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        .search-box:focus {
+            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Contenu principal */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px 20px; }
+
         /* Grille des catégories */
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
         .card { 
