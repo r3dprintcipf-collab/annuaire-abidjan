@@ -1,0 +1,49 @@
+{
+  "categories": [
+    {
+      "id": "alimentation",
+      "nom": "Alimentation et Boissons",
+      "sous_categories": [
+        "Hypermarchés et Supermarchés",
+        "Marchés traditionnels",
+        "Épiceries de quartier et supérettes",
+        "Boulangeries, Pâtisseries et Viennoiseries",
+        "Cavistes",
+        "Boucheries et Charcuteries",
+        "Poissonneries",
+        "Primeurs",
+        "Épiceries fines",
+        "Dépôts de boissons",
+        "Produits locaux transformés"
+      ]
+    },
+    {
+      "id": "mode",
+      "nom": "Mode, Habillement et Accessoires",
+      "sous_categories": [
+        "Prêt-à-porter",
+        "Friperies",
+        "Maroquinerie",
+        "Chaussures",
+        "Bijouteries",
+        "Boutiques de tissus",
+        "Ateliers de couture et stylistes",
+        "Accessoires de mode",
+        "Merceries"
+      ]
+    },
+    {
+      "id": "informatique",
+      "nom": "Informatique, High-Tech et Télécommunications",
+      "sous_categories": [
+        "Matériel informatique",
+        "Vente et réparation de téléphones mobiles",
+        "Accessoires informatiques",
+        "Matériel de bureau",
+        "Cybercafés et coworking",
+        "Magasins de jeux vidéo",
+        "Services web et logiciels"
+      ]
+    }
+  ]
+}
