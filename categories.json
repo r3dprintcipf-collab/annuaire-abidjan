@@ -4,45 +4,73 @@
       "id": "alimentation",
       "nom": "Alimentation et Boissons",
       "sous_categories": [
-        "Hypermarchés et Supermarchés",
-        "Marchés traditionnels",
-        "Épiceries de quartier et supérettes",
-        "Boulangeries, Pâtisseries et Viennoiseries",
-        "Cavistes",
-        "Boucheries et Charcuteries",
-        "Poissonneries",
-        "Primeurs",
-        "Épiceries fines",
-        "Dépôts de boissons",
-        "Produits locaux transformés"
+        "Hypermarchés et Supermarchés", "Marchés traditionnels", "Épiceries de quartier", 
+        "Boulangeries et Pâtisseries", "Cavistes", "Boucheries et Charcuteries", 
+        "Poissonneries", "Primeurs", "Épiceries fines", "Dépôts de boissons", "Produits locaux"
       ]
     },
     {
       "id": "mode",
       "nom": "Mode, Habillement et Accessoires",
       "sous_categories": [
-        "Prêt-à-porter",
-        "Friperies",
-        "Maroquinerie",
-        "Chaussures",
-        "Bijouteries",
-        "Boutiques de tissus",
-        "Ateliers de couture et stylistes",
-        "Accessoires de mode",
-        "Merceries"
+        "Prêt-à-porter", "Friperies", "Maroquinerie", "Chaussures", "Bijouteries", 
+        "Boutiques de tissus", "Ateliers de couture", "Accessoires de mode", "Merceries"
       ]
     },
     {
       "id": "informatique",
-      "nom": "Informatique, High-Tech et Télécommunications",
+      "nom": "Informatique, High-Tech et Télécoms",
       "sous_categories": [
-        "Matériel informatique",
-        "Vente et réparation de téléphones mobiles",
-        "Accessoires informatiques",
-        "Matériel de bureau",
-        "Cybercafés et coworking",
-        "Magasins de jeux vidéo",
-        "Services web et logiciels"
+        "Matériel informatique", "Téléphones mobiles", "Accessoires informatiques", 
+        "Matériel de bureau", "Cybercafés et coworking", "Jeux vidéo", "Services web"
+      ]
+    },
+    {
+      "id": "electromenager",
+      "nom": "Électroménager, Audio et Électricité",
+      "sous_categories": [
+        "Gros électroménager", "Petit électroménager", "Audio et Vidéo", 
+        "Matériel électrique", "Énergie solaire et onduleurs"
+      ]
+    },
+    {
+      "id": "maison",
+      "nom": "Maison, Décoration et Bricolage",
+      "sous_categories": [
+        "Ameublement", "Décoration d'intérieur", "Quincailleries", 
+        "Matériaux de construction", "Sanitaires et plomberie", "Jardinerie", "Literie"
+      ]
+    },
+    {
+      "id": "sante",
+      "nom": "Santé, Beauté et Bien-être",
+      "sous_categories": [
+        "Pharmacies et Parapharmacies", "Cosmétiques", "Instituts de beauté", 
+        "Salons de coiffure et barbiers", "Opticiens", "Matériel médical", "Salles de sport"
+      ]
+    },
+    {
+      "id": "automobile",
+      "nom": "Automobile et Transport",
+      "sous_categories": [
+        "Vente de véhicules", "Stations-service", "Garages mécaniques", 
+        "Pièces détachées", "Lavage auto", "Pneus", "Location", "Deux-roues"
+      ]
+    },
+    {
+      "id": "culture",
+      "nom": "Culture, Loisirs et Éducation",
+      "sous_categories": [
+        "Librairies et papeteries", "Instruments de musique", "Articles de sport", 
+        "Jouets", "Écoles de formation", "Galeries d'art"
+      ]
+    },
+    {
+      "id": "services",
+      "nom": "Services aux Entreprises et Particuliers",
+      "sous_categories": [
+        "Imprimeries", "Agences de communication", "Pressings", "Agences de voyage", 
+        "Services financiers", "Sécurité", "Nettoyage", "Immobilier", "Cordonnerie", "Serrurerie"
       ]
     }
   ]
