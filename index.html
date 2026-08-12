@@ -3,52 +3,170 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Annuaire Abidjan - Établissements et Commerces</title>
+    <title>Annuaire Abidjan - La référence des commerces et services</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
     <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f7f6; color: #333; }
-        header { text-align: center; margin-bottom: 30px; }
-        h1 { color: #0284c7; }
-        .search-box { width: 100%; max-width: 500px; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 0 auto 20px auto; }
-        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-color: #e2e8f0;
+        }
+
+        body { 
+            font-family: 'Inter', sans-serif; 
+            margin: 0; 
+            padding: 0; 
+            background: var(--bg-color); 
+            color: var(--text-main); 
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Hero Section */
+        header { 
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+            margin-bottom: 40px;
+        }
+        header h1 { margin: 0 0 10px 0; font-size: 2.2rem; font-weight: 700; }
+        header p { margin: 0 0 30px 0; color: #94a3b8; font-size: 1.1rem; }
+
+        .search-container {
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        .search-box { 
+            width: 100%; 
+            padding: 16px 20px; 
+            font-size: 16px; 
+            border: none; 
+            border-radius: 12px; 
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.3);
+            outline: none;
+            box-sizing: border-box;
+            transition: all 0.3s ease;
+        }
+        .search-box:focus {
+            box-shadow: 0 15px 30px -5px rgba(37, 99, 235, 0.4);
+        }
+
+        /* Contenu principal */
+        .container { max-width: 1100px; margin: 0 auto; padding: 0 20px 60px 20px; }
+
         /* Grille des catégories */
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; transition: transform 0.2s; }
-        .card:hover { transform: translateY(-5px); border-bottom: 3px solid #0284c7; }
-        .card h3 { margin-top: 0; color: #0f172a; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 24px; }
+        .card { 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color);
+            cursor: pointer; 
+            transition: all 0.3s ease; 
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+        }
+        .card:hover { 
+            transform: translateY(-4px); 
+            box-shadow: 0 12px 20px -3px rgba(0,0,0,0.08);
+            border-color: var(--primary);
+        }
+        .card h3 { margin: 0 0 8px 0; color: var(--text-main); font-size: 1.25rem; font-weight: 600; }
+        .card p { margin: 0; font-size: 14px; color: var(--text-muted); }
+
+        /* Vue Établissements */
+        #etablissements-section { display: none; }
+        .nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
+        .btn-retour { 
+            background: white; 
+            color: var(--text-main); 
+            border: 1px solid var(--border-color); 
+            padding: 10px 18px; 
+            border-radius: 8px; 
+            cursor: pointer; 
+            font-size: 14px; 
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: background 0.2s;
+        }
+        .btn-retour:hover { background: #f1f5f9; }
         
-        /* Liste des établissements */
-        #etablissements-container { display: none; max-width: 800px; margin: 0 auto; }
-        .btn-retour { background: #0284c7; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; font-size: 14px; }
-        .etablissement-card { background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #0284c7; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .etablissement-card h4 { margin: 0 0 10px 0; color: #0f172a; font-size: 18px; }
-        .etablissement-card p { margin: 5px 0; font-size: 14px; color: #555; }
-        .badge { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 12px; display: inline-block; margin-bottom: 10px; }
-        .btn-whatsapp { display: inline-block; background: #25D366; color: white; padding: 8px 12px; text-decoration: none; border-radius: 5px; font-size: 13px; margin-top: 10px; font-weight: bold; }
+        .liste-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px; }
+        .etablissement-card { 
+            background: var(--card-bg); 
+            padding: 24px; 
+            border-radius: 16px; 
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 6px -1px rgba(0,0,0,0.02);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+        .etablissement-card h4 { margin: 0 0 12px 0; color: var(--text-main); font-size: 1.2rem; }
+        .etablissement-card p { margin: 6px 0; font-size: 14px; color: var(--text-muted); }
+        
+        .badge { 
+            background: #eff6ff; 
+            color: var(--primary); 
+            padding: 4px 10px; 
+            border-radius: 20px; 
+            font-size: 12px; 
+            font-weight: 500;
+            display: inline-block; 
+            margin-bottom: 14px; 
+        }
+        .btn-whatsapp { 
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: #22c55e; 
+            color: white; 
+            padding: 10px 16px; 
+            text-decoration: none; 
+            border-radius: 8px; 
+            font-size: 14px; 
+            font-weight: 600; 
+            margin-top: 16px; 
+            transition: background 0.2s;
+        }
+        .btn-whatsapp:hover { background: #16a34a; }
     </style>
 </head>
 <body>
 
     <header>
-        <h1>Annuaire d'Abidjan</h1>
-        <p>Trouvez tous les commerces et services de la ville en un clic</p>
-        <input type="text" class="search-box" placeholder="Que recherchez-vous ? (ex: quincaillerie, Marcory...)">
+        <h1>Annuaire Abidjan</h1>
+        <p>Trouvez les meilleurs commerces, entreprises et services de la ville</p>
+        <div class="search-container">
+            <input type="text" class="search-box" placeholder="Rechercher un commerce, un service, une commune...">
+        </div>
     </header>
 
-    <!-- Vue 1 : Les Catégories -->
-    <main class="grid" id="categories-container"></main>
+    <div class="container">
+        <!-- Vue 1 : Les Catégories -->
+        <main class="grid" id="categories-container"></main>
 
-    <!-- Vue 2 : Les Établissements -->
-    <section id="etablissements-container">
-        <button class="btn-retour" onclick="retourCategories()">← Retour aux catégories</button>
-        <h2 id="titre-categorie-active">Établissements</h2>
-        <div id="liste-etablissements"></div>
-    </section>
+        <!-- Vue 2 : Les Établissements -->
+        <section id="etablissements-section">
+            <div class="nav-bar">
+                <button class="btn-retour" onclick="retourCategories()">← Retour aux catégories</button>
+                <h2 id="titre-categorie-active" style="margin:0; font-size: 1.5rem;">Établissements</h2>
+            </div>
+            <div class="liste-grid" id="liste-etablissements"></div>
+        </section>
+    </div>
 
     <script>
         let dataCategories = [];
         let dataEtablissements = [];
 
-        // 1. Charger les catégories
         fetch('categories.json')
             .then(res => res.json())
             .then(data => {
@@ -56,7 +174,6 @@
                 afficherCategories();
             });
 
-        // 2. Charger les établissements
         fetch('etablissements.json')
             .then(res => res.json())
             .then(data => {
@@ -70,36 +187,39 @@
                 let card = document.createElement('div');
                 card.className = 'card';
                 card.onclick = () => afficherEtablissements(cat.id, cat.nom);
-                card.innerHTML = `<h3>${cat.nom}</h3><p style="font-size:13px; color:#666;">Cliquez pour voir les adresses</p>`;
+                card.innerHTML = `
+                    <h3>${cat.nom}</h3>
+                    <p>${cat.sous_categories.length} sous-catégories disponibles</p>
+                `;
                 container.appendChild(card);
             });
         }
 
         function afficherEtablissements(categorieId, categorieNom) {
-            // Masquer catégories, afficher établissements
             document.getElementById('categories-container').style.display = 'none';
-            document.getElementById('etablissements-container').style.display = 'block';
+            document.getElementById('etablissements-section').style.display = 'block';
             document.getElementById('titre-categorie-active').innerText = categorieNom;
 
             const liste = document.getElementById('liste-etablissements');
             liste.innerHTML = '';
 
-            // Filtrer les établissements selon la catégorie cliquée
             const filtrés = dataEtablissements.filter(e => e.categorie_id === categorieId);
 
             if (filtrés.length === 0) {
-                liste.innerHTML = '<p>Aucun établissement référencé dans cette catégorie pour le moment.</p>';
+                liste.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: #64748b; padding: 40px 0;">Aucun établissement référencé dans cette catégorie pour le moment.</p>';
                 return;
             }
 
             filtrés.forEach(e => {
-                let btnWhatsApp = e.whatsapp ? `<a href="https://wa.me/${e.whatsapp}" target="_blank" class="btn-whatsapp">WhatsApp</a>` : '';
+                let btnWhatsApp = e.whatsapp ? `<a href="https://wa.me/${e.whatsapp}" target="_blank" class="btn-whatsapp">💬 Discuter sur WhatsApp</a>` : '';
                 liste.innerHTML += `
                     <div class="etablissement-card">
-                        <h4>${e.nom}</h4>
-                        <span class="badge">${e.sous_categorie}</span>
-                        <p>📍 <strong>Commune :</strong> ${e.commune} - ${e.adresse}</p>
-                        <p>📞 <strong>Contact :</strong> ${e.telephone}</p>
+                        <div>
+                            <h4>${e.nom}</h4>
+                            <span class="badge">${e.sous_categorie}</span>
+                            <p>📍 <strong>Commune :</strong> ${e.commune} <br><span style="color:#94a3b8">${e.adresse}</span></p>
+                            <p>📞 <strong>Tél :</strong> ${e.telephone}</p>
+                        </div>
                         ${btnWhatsApp}
                     </div>
                 `;
@@ -108,57 +228,8 @@
 
         function retourCategories() {
             document.getElementById('categories-container').style.display = 'grid';
-            document.getElementById('etablissements-container').style.display = 'none';
+            document.getElementById('etablissements-section').style.display = 'none';
         }
-    </script>
-
-</body>
-</html><!DOCTYPE html>
-<html lang="fr">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Annuaire Abidjan - Établissements et Commerces</title>
-    <style>
-        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f7f6; color: #333; }
-        header { text-align: center; margin-bottom: 30px; }
-        h1 { color: #0284c7; }
-        .search-box { width: 100%; max-width: 500px; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 0 auto 20px auto; }
-        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
-        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
-        .card h3 { margin-top: 0; color: #0f172a; }
-        .card ul { padding-left: 20px; margin-bottom: 0; font-size: 14px; color: #555; }
-    </style>
-</head>
-<body>
-
-    <header>
-        <h1>Annuaire d'Abidjan</h1>
-        <p>Trouvez tous les commerces et services de la ville en un clic</p>
-        <input type="text" class="search-box" placeholder="Que recherchez-vous ? (ex: quincaillerie, pharmacie...)">
-    </header>
-
-    <main class="grid" id="categories-container">
-        <!-- Les catégories s'afficheront ici -->
-    </main>
-
-    <script>
-        fetch('categories.json')
-            .then(response => response.json())
-            .then(data => {
-                const container = document.getElementById('categories-container');
-                data.categories.forEach(cat => {
-                    let card = document.createElement('div');
-                    card.className = 'card';
-                    card.innerHTML = `
-                        <h3>${cat.nom}</h3>
-                        <ul>
-                            ${cat.sous_categories.map(sub => `<li>${sub}</li>`).join('')}
-                        </ul>
-                    `;
-                    container.appendChild(card);
-                });
-            });
     </script>
 
 </body>
