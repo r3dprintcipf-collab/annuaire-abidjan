@@ -3,17 +3,29 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Annuaire Professionnel d'Abidjan</title>
+    <title>Annuaire Professionnel d'Abidjan - Répertoire Officiel</title>
     <style>
         :root {
             --primary: #1a73e8;
             --primary-dark: #1557b0;
+            --primary-light: #e8f0fe;
             --bg-body: #f8f9fa;
             --card-bg: #ffffff;
             --text-main: #202124;
             --text-secondary: #5f6368;
             --border-color: #dadce0;
             --radius: 12px;
+            --success: #137333;
+            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        [data-theme="dark"] {
+            --bg-body: #121212;
+            --card-bg: #1e1e1e;
+            --text-main: #e8eaed;
+            --text-secondary: #9aa0a6;
+            --border-color: #3c4043;
+            --primary-light: #1f3864;
         }
 
         body {
@@ -22,19 +34,43 @@
             color: var(--text-main);
             margin: 0;
             padding: 0;
+            transition: background-color 0.3s, color 0.3s;
+            -webkit-font-smoothing: antialiased;
         }
 
         header {
             background: linear-gradient(135deg, #1a73e8, #0d47a1);
             color: white;
-            padding: 50px 20px;
+            padding: 60px 20px 80px 20px;
             text-align: center;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 12px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            transition: var(--transition);
+        }
+
+        .theme-toggle:hover {
+            background: rgba(255, 255, 255, 0.3);
         }
 
         header h1 {
             margin: 0 0 10px 0;
-            font-size: 32px;
+            font-size: 36px;
             font-weight: 700;
+            letter-spacing: -0.5px;
         }
 
         header p {
@@ -45,30 +81,49 @@
 
         .search-filters-wrapper {
             max-width: 900px;
-            margin: -30px auto 30px auto;
+            margin: -35px auto 30px auto;
             padding: 0 20px;
+            position: relative;
+            z-index: 10;
         }
 
         .search-card {
-            background: white;
-            padding: 20px;
+            background: var(--card-bg);
+            padding: 24px;
             border-radius: var(--radius);
-            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            box-shadow: 0 10px 30px rgba(0,0,0,0.08);
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 16px;
             border: 1px solid var(--border-color);
+            transition: background-color 0.3s, border-color 0.3s;
+        }
+
+        .search-input-group {
+            position: relative;
         }
 
         .main-search-input {
             width: 100%;
-            padding: 14px 18px;
+            padding: 14px 18px 14px 46px;
             font-size: 16px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
             outline: none;
             box-sizing: border-box;
-            transition: border-color 0.2s;
+            transition: var(--transition);
+            background: var(--card-bg);
+            color: var(--text-main);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-secondary);
+            font-size: 18px;
+            pointer-events: none;
         }
 
         .main-search-input:focus {
@@ -78,7 +133,7 @@
 
         .filters-row {
             display: flex;
-            gap: 15px;
+            gap: 12px;
             flex-wrap: wrap;
         }
 
@@ -89,10 +144,11 @@
             font-size: 14px;
             border: 1px solid var(--border-color);
             border-radius: 8px;
-            background-color: #fff;
+            background-color: var(--card-bg);
             color: var(--text-main);
             outline: none;
             cursor: pointer;
+            transition: var(--transition);
         }
 
         .filter-select:focus {
@@ -118,7 +174,7 @@
         .directory-list {
             display: flex;
             flex-direction: column;
-            gap: 15px;
+            gap: 12px;
         }
 
         .directory-card {
@@ -131,12 +187,12 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
-            transition: all 0.2s ease;
+            transition: var(--transition);
         }
 
         .directory-card:hover {
             border-color: var(--primary);
-            box-shadow: 0 6px 16px rgba(26,115,232,0.1);
+            box-shadow: 0 6px 20px rgba(26,115,232,0.12);
             transform: translateY(-2px);
         }
 
@@ -157,26 +213,28 @@
             padding: 4px 10px;
             border-radius: 20px;
             text-transform: uppercase;
+            letter-spacing: 0.5px;
         }
 
         .badge-cat {
-            background-color: #e8f0fe;
+            background-color: var(--primary-light);
             color: var(--primary);
         }
 
         .badge-loc {
-            background-color: #f1f3f4;
+            background-color: rgba(128, 128, 128, 0.1);
             color: var(--text-secondary);
         }
 
         .directory-card h3 {
-            margin: 0 0 8px 0;
+            margin: 0 0 6px 0;
             font-size: 18px;
             color: var(--text-main);
+            font-weight: 600;
         }
 
         .card-phone {
-            color: #137333;
+            color: var(--success);
             font-weight: 600;
             font-size: 14px;
             display: flex;
@@ -185,14 +243,15 @@
         }
 
         .card-action-btn {
-            background-color: #f8f9fa;
+            background-color: transparent;
             color: var(--primary);
             border: 1px solid var(--border-color);
             padding: 10px 18px;
             border-radius: 8px;
             font-weight: 600;
             font-size: 13px;
-            transition: all 0.2s;
+            transition: var(--transition);
+            white-space: nowrap;
         }
 
         .directory-card:hover .card-action-btn {
@@ -201,6 +260,7 @@
             border-color: var(--primary);
         }
 
+        /* Modal Styles */
         .modal {
             display: none;
             position: fixed;
@@ -209,21 +269,34 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(32, 33, 36, 0.6);
-            backdrop-filter: blur(4px);
+            background-color: rgba(0, 0, 0, 0.6);
+            backdrop-filter: blur(5px);
             align-items: center;
             justify-content: center;
+            opacity: 0;
+            transition: opacity 0.25s ease;
+        }
+
+        .modal.active {
+            display: flex;
+            opacity: 1;
         }
 
         .modal-content {
-            background: white;
+            background: var(--card-bg);
             width: 90%;
             max-width: 520px;
-            padding: 30px;
+            padding: 32px;
             border-radius: 16px;
-            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
             position: relative;
-            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            transform: translateY(20px) scale(0.98);
+            transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            border: 1px solid var(--border-color);
+        }
+
+        .modal.active .modal-content {
+            transform: translateY(0) scale(1);
         }
 
         .close-btn {
@@ -232,7 +305,7 @@
             right: 20px;
             width: 32px;
             height: 32px;
-            background: #f1f3f4;
+            background: rgba(128, 128, 128, 0.1);
             border-radius: 50%;
             display: flex;
             align-items: center;
@@ -240,11 +313,12 @@
             font-size: 18px;
             cursor: pointer;
             color: var(--text-secondary);
-            transition: background 0.2s;
+            transition: var(--transition);
+            border: none;
         }
 
         .close-btn:hover {
-            background: #dadce0;
+            background: rgba(128, 128, 128, 0.2);
             color: var(--text-main);
         }
 
@@ -252,7 +326,7 @@
             margin-top: 0;
             color: var(--text-main);
             font-size: 22px;
-            padding-right: 30px;
+            padding-right: 35px;
         }
 
         .modal-details-group {
@@ -274,26 +348,51 @@
         }
 
         .modal-desc-box {
-            background: #f8f9fa;
-            padding: 15px;
+            background: rgba(128, 128, 128, 0.05);
+            padding: 16px;
             border-radius: 8px;
             font-size: 14px;
             color: var(--text-secondary);
-            line-height: 1.5;
-            margin-top: 15px;
+            line-height: 1.6;
+            margin-top: 20px;
             border-left: 4px solid var(--primary);
         }
 
-        @keyframes modalFadeIn {
-            from { opacity: 0; transform: translateY(10px) scale(0.98); }
-            to { opacity: 1; transform: translateY(0) scale(1); }
+        .modal-actions {
+            margin-top: 24px;
+            display: flex;
+            gap: 12px;
+        }
+
+        .modal-btn {
+            flex: 1;
+            padding: 12px;
+            border-radius: 8px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-align: center;
+            text-decoration: none;
+            transition: var(--transition);
+            border: none;
+        }
+
+        .modal-btn-primary {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .modal-btn-primary:hover {
+            background-color: var(--primary-dark);
         }
 
         @media (max-width: 600px) {
+            header { padding: 40px 15px 60px 15px; }
+            header h1 { font-size: 28px; }
             .directory-card {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 15px;
+                gap: 16px;
             }
             .card-action-btn {
                 width: 100%;
@@ -305,13 +404,17 @@
 <body>
 
     <header>
+        <button class="toggle-theme theme-toggle" id="themeToggleBtn" onclick="toggleTheme()">Mode Sombre</button>
         <h1>Annuaire d'Abidjan</h1>
         <p>Le répertoire de référence des entreprises et services</p>
     </header>
 
     <div class="search-filters-wrapper">
         <div class="search-card">
-            <input type="text" id="searchInput" class="main-search-input" placeholder="Que recherchez-vous ? (Nom d'entreprise, mot-clé...)" onkeyup="filtrerEtablissements()">
+            <div class="search-input-group">
+                <span class="search-icon">🔍</span>
+                <input type="text" id="searchInput" class="main-search-input" placeholder="Que recherchez-vous ? (Nom d'entreprise, mot-clé...)" oninput="filtrerEtablissements()">
+            </div>
             <div class="filters-row">
                 <select id="catFilter" class="filter-select" onchange="filtrerEtablissements()">
                     <option value="">Tous les secteurs</option>
@@ -339,21 +442,24 @@
 
     <div class="container">
         <div class="results-header">
-            <span id="resultsCount">Chargement...</span>
+            <span id="resultsCount">Chargement des données...</span>
         </div>
         <div class="directory-list" id="listContainer"></div>
     </div>
 
-    <div id="companyModal" class="modal">
+    <div id="companyModal" class="modal" onclick="handleModalBackdropClick(event)">
         <div class="modal-content">
-            <div class="close-btn" onclick="closeModal()">&times;</div>
+            <button class="close-btn" onclick="closeModal()">&times;</button>
             <h2 id="modalTitle">Nom de l'établissement</h2>
             <div class="modal-details-group">
                 <div class="modal-row"><strong>Secteur :</strong> <span id="modalCat"></span></div>
                 <div class="modal-row"><strong>Localisation :</strong> <span id="modalLoc"></span></div>
-                <div class="modal-row"><strong>Téléphone :</strong> <span id="modalTel" style="color: #137333; font-weight: 600;"></span></div>
+                <div class="modal-row"><strong>Téléphone :</strong> <span id="modalTel" style="color: var(--success); font-weight: 600;"></span></div>
             </div>
             <div class="modal-desc-box" id="modalDesc">Descriptif de l'entreprise...</div>
+            <div class="modal-actions">
+                <a id="modalCallBtn" href="#" class="modal-btn modal-btn-primary">Appeler l'établissement</a>
+            </div>
         </div>
     </div>
 
@@ -556,7 +662,18 @@
             { nom: "CHAMBRE DES NOTAIRES DE COTE D'IVOIRE", cat: "Services & Conseil", loc: "Le Plateau, Abidjan", tel: "+225 27 20 21 28 00", desc: "Ordre professionnel et représentation des notaires." }
         ];
 
-        function afficherListe(data) {
+        function escapeRegExp(string) {
+            return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        }
+
+        function highlightMatch(text, query) {
+            if (!query) return text;
+            const safeQuery = escapeRegExp(query);
+            const regex = new RegExp(`(${safeQuery})`, 'gi');
+            return text.replace(regex, '<mark style="background-color: rgba(26, 115, 232, 0.25); color: inherit; padding: 0 2px; border-radius: 2px;">$1</mark>');
+        }
+
+        function afficherListe(data, query = "") {
             const container = document.getElementById('listContainer');
             const countInfo = document.getElementById('resultsCount');
             container.innerHTML = '';
@@ -564,31 +681,37 @@
             countInfo.innerText = `${data.length} établissement(s) trouvé(s)`;
 
             if (data.length === 0) {
-                container.innerHTML = '<div style="text-align:center; padding: 40px; color: #5f6368; background: white; border-radius: 12px; border: 1px solid var(--border-color);">Aucun établissement ne correspond à votre recherche.</div>';
+                container.innerHTML = '<div style="text-align:center; padding: 40px; color: var(--text-secondary); background: var(--card-bg); border-radius: 12px; border: 1px solid var(--border-color);">Aucun établissement ne correspond à votre recherche.</div>';
                 return;
             }
+
+            const fragment = document.createDocumentFragment();
 
             data.forEach(item => {
                 const card = document.createElement('div');
                 card.className = 'directory-card';
                 card.onclick = () => openModal(item);
+                
+                const highlightedName = highlightMatch(item.nom, query);
+                
                 card.innerHTML = `
                     <div class="card-left">
                         <div class="card-badges">
                             <span class="badge badge-cat">${item.cat}</span>
                             <span class="badge badge-loc">${item.loc}</span>
                         </div>
-                        <h3>${item.nom}</h3>
+                        <h3>${highlightedName}</h3>
                         <div class="card-phone">📞 ${item.tel}</div>
                     </div>
                     <button class="card-action-btn">Voir détails</button>
                 `;
-                container.appendChild(card);
+                fragment.appendChild(card);
             });
+            container.appendChild(fragment);
         }
 
         function filtrerEtablissements() {
-            const query = document.getElementById('searchInput').value.toLowerCase();
+            const query = document.getElementById('searchInput').value.toLowerCase().trim();
             const selectedCat = document.getElementById('catFilter').value;
             const selectedLoc = document.getElementById('locFilter').value;
 
@@ -599,7 +722,7 @@
                 return matchQuery && matchCat && matchLoc;
             });
 
-            afficherListe(filtered);
+            afficherListe(filtered, query);
         }
 
         function openModal(item) {
@@ -608,24 +731,48 @@
             document.getElementById('modalLoc').innerText = item.loc;
             document.getElementById('modalTel').innerText = item.tel;
             document.getElementById('modalDesc').innerText = item.desc;
-            document.getElementById('companyModal').style.display = 'flex';
+            
+            const cleanTel = item.tel.replace(/\s+/g, '');
+            document.getElementById('modalCallBtn').href = `tel:${cleanTel}`;
+            
+            const modal = document.getElementById('companyModal');
+            modal.classList.add('active');
+            document.body.style.overflow = 'hidden';
         }
 
         function closeModal() {
-            document.getElementById('companyModal').style.display = 'none';
+            const modal = document.getElementById('companyModal');
+            modal.classList.remove('active');
+            document.body.style.overflow = '';
         }
 
-        window.onclick = function(event) {
-            const modal = document.getElementById('companyModal');
-            if (event.target === modal) {
-                modal.style.display = 'none';
+        function handleModalBackdropClick(event) {
+            if (event.target === document.getElementById('companyModal')) {
+                closeModal();
             }
         }
 
-        document.getElementById('searchInput').value = "";
-        document.getElementById('catFilter').value = "";
-        document.getElementById('locFilter').value = "";
-        
+        window.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        function toggleTheme() {
+            const currentTheme = document.documentElement.getAttribute('data-theme');
+            const newTheme = currentTheme === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', newTheme);
+            localStorage.setItem('theme', newTheme);
+            document.getElementById('themeToggleBtn').innerText = newTheme === 'dark' ? 'Mode Clair' : 'Mode Sombre';
+        }
+
+        // Initialisation du thème au chargement
+        const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        if (savedTheme === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+            document.getElementById('themeToggleBtn').innerText = 'Mode Clair';
+        }
+
         afficherListe(etablissements);
     </script>
 
