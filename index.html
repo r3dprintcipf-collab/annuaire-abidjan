@@ -3,99 +3,134 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Répertoire Professionnel d'Abidjan</title>
+    <title>Annuaire Professionnel d'Abidjan</title>
     <style>
         :root {
-            --primary-color: #0f2b46;
-            --accent-color: #0066cc;
-            --bg-color: #f8f9fa;
+            --primary: #1a73e8;
+            --primary-dark: #1557b0;
+            --bg-body: #f8f9fa;
             --card-bg: #ffffff;
-            --text-main: #333333;
-            --text-muted: #666666;
-            --border-color: #e1e4e8;
+            --text-main: #202124;
+            --text-secondary: #5f6368;
+            --border-color: #dadce0;
+            --radius: 12px;
         }
 
         body {
-            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-            background-color: var(--bg-color);
+            font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            background-color: var(--bg-body);
             color: var(--text-main);
             margin: 0;
             padding: 0;
         }
 
-        /* En-tête style Annuaire Pro */
+        /* En-tête moderne */
         header {
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, #1a73e8, #0d47a1);
             color: white;
-            padding: 40px 20px;
+            padding: 50px 20px;
             text-align: center;
         }
 
         header h1 {
             margin: 0 0 10px 0;
-            font-size: 28px;
+            font-size: 32px;
             font-weight: 700;
         }
 
         header p {
             margin: 0;
-            color: #b0c4de;
-            font-size: 15px;
+            font-size: 16px;
+            opacity: 0.9;
         }
 
-        /* Barre de recherche style grand portail */
-        .search-section {
-            max-width: 700px;
-            margin: -25px auto 30px auto;
+        /* Barre de recherche et filtres combinés */
+        .search-filters-wrapper {
+            max-width: 900px;
+            margin: -30px auto 30px auto;
             padding: 0 20px;
         }
 
-        .search-box {
-            display: flex;
+        .search-card {
             background: white;
-            padding: 8px;
-            border-radius: 50px;
-            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            padding: 20px;
+            border-radius: var(--radius);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
             border: 1px solid var(--border-color);
         }
 
-        .search-box input {
-            flex: 1;
-            border: none;
-            padding: 12px 20px;
+        .main-search-input {
+            width: 100%;
+            padding: 14px 18px;
             font-size: 16px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
             outline: none;
-            border-radius: 50px;
-            color: var(--text-main);
+            box-sizing: border-box;
+            transition: border-color 0.2s;
         }
 
-        /* Conteneur principal en format liste structurée */
+        .main-search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.15);
+        }
+
+        .filters-row {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .filter-select {
+            flex: 1;
+            min-width: 200px;
+            padding: 12px 15px;
+            font-size: 14px;
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            background-color: #fff;
+            color: var(--text-main);
+            outline: none;
+            cursor: pointer;
+        }
+
+        .filter-select:focus {
+            border-color: var(--primary);
+        }
+
+        /* Conteneur de la liste */
         .container {
             max-width: 900px;
-            margin: 0 auto 50px auto;
+            margin: 0 auto 60px auto;
             padding: 0 20px;
         }
 
-        .results-info {
+        .results-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
             font-size: 14px;
-            color: var(--text-muted);
-            margin-bottom: 15px;
+            color: var(--text-secondary);
             font-weight: 600;
         }
 
         .directory-list {
             display: flex;
             flex-direction: column;
-            gap: 12px;
+            gap: 15px;
         }
 
-        /* Ligne / Carte établissement compacte et professionnelle */
-        .directory-item {
+        /* Carte Établissement Style Pro */
+        .directory-card {
             background: var(--card-bg);
-            padding: 20px;
-            border-radius: 8px;
-            box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+            padding: 20px 24px;
+            border-radius: var(--radius);
             border: 1px solid var(--border-color);
+            box-shadow: 0 1px 3px rgba(0,0,0,0.02);
             cursor: pointer;
             display: flex;
             justify-content: space-between;
@@ -103,51 +138,74 @@
             transition: all 0.2s ease;
         }
 
-        .directory-item:hover {
-            border-color: var(--accent-color);
-            box-shadow: 0 4px 12px rgba(0,102,204,0.08);
-            transform: translateY(-1px);
+        .directory-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 6px 16px rgba(26,115,232,0.1);
+            transform: translateY(-2px);
         }
 
-        .item-main {
+        .card-left {
             flex: 1;
         }
 
-        .item-main h3 {
-            margin: 0 0 6px 0;
-            font-size: 18px;
-            color: var(--accent-color);
-        }
-
-        .item-details {
+        .card-badges {
             display: flex;
-            gap: 20px;
-            font-size: 14px;
-            color: var(--text-muted);
+            gap: 8px;
+            margin-bottom: 8px;
+            flex-wrap: wrap;
         }
 
-        .item-location, .item-phone {
+        .badge {
+            font-size: 11px;
+            font-weight: 600;
+            padding: 4px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+        }
+
+        .badge-cat {
+            background-color: #e8f0fe;
+            color: var(--primary);
+        }
+
+        .badge-loc {
+            background-color: #f1f3f4;
+            color: var(--text-secondary);
+        }
+
+        .directory-card h3 {
+            margin: 0 0 8px 0;
+            font-size: 18px;
+            color: var(--text-main);
+        }
+
+        .card-phone {
+            color: #137333;
+            font-weight: 600;
+            font-size: 14px;
             display: flex;
             align-items: center;
-            gap: 5px;
+            gap: 6px;
         }
 
-        .item-phone {
-            color: #28a745;
+        .card-action-btn {
+            background-color: #f8f9fa;
+            color: var(--primary);
+            border: 1px solid var(--border-color);
+            padding: 10px 18px;
+            border-radius: 8px;
             font-weight: 600;
+            font-size: 13px;
+            transition: all 0.2s;
         }
 
-        .arrow-icon {
-            color: #ccc;
-            font-size: 18px;
-            padding-left: 15px;
+        .directory-card:hover .card-action-btn {
+            background-color: var(--primary);
+            color: white;
+            border-color: var(--primary);
         }
 
-        .directory-item:hover .arrow-icon {
-            color: var(--accent-color);
-        }
-
-        /* Fenêtre Modale (Pop-up) épurée */
+        /* Fenêtre Modale (Pop-up) élégante */
         .modal {
             display: none;
             position: fixed;
@@ -156,7 +214,7 @@
             top: 0;
             width: 100%;
             height: 100%;
-            background-color: rgba(15, 43, 70, 0.6);
+            background-color: rgba(32, 33, 36, 0.6);
             backdrop-filter: blur(4px);
             align-items: center;
             justify-content: center;
@@ -165,67 +223,87 @@
         .modal-content {
             background: white;
             width: 90%;
-            max-width: 500px;
+            max-width: 520px;
             padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            border-radius: 16px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
             position: relative;
-            animation: fadeIn 0.25s ease-out;
+            animation: modalFadeIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .close-btn {
             position: absolute;
-            top: 15px;
+            top: 20px;
             right: 20px;
-            font-size: 24px;
+            width: 32px;
+            height: 32px;
+            background: #f1f3f4;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
             cursor: pointer;
-            color: #aaa;
-            line-height: 1;
+            color: var(--text-secondary);
+            transition: background 0.2s;
         }
 
         .close-btn:hover {
+            background: #dadce0;
             color: var(--text-main);
         }
 
         .modal-content h2 {
             margin-top: 0;
-            color: var(--primary-color);
-            font-size: 22px;
-            border-bottom: 2px solid var(--bg-color);
-            padding-bottom: 12px;
-        }
-
-        .modal-info {
-            margin: 15px 0;
-            font-size: 15px;
-            color: #444;
-            line-height: 1.6;
-        }
-
-        .modal-info strong {
             color: var(--text-main);
-            display: inline-block;
-            width: 110px;
+            font-size: 22px;
+            padding-right: 30px;
         }
 
-        @keyframes fadeIn {
-            from { opacity: 0; transform: scale(0.96); }
-            to { opacity: 1; transform: scale(1); }
+        .modal-details-group {
+            margin: 20px 0;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
         }
 
-        /* Responsive design mobile */
+        .modal-row {
+            display: flex;
+            font-size: 15px;
+            color: var(--text-secondary);
+        }
+
+        .modal-row strong {
+            width: 120px;
+            color: var(--text-main);
+        }
+
+        .modal-desc-box {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-top: 15px;
+            border-left: 4px solid var(--primary);
+        }
+
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: translateY(10px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        /* Responsive Mobile */
         @media (max-width: 600px) {
-            .directory-item {
+            .directory-card {
                 flex-direction: column;
                 align-items: flex-start;
-                gap: 10px;
+                gap: 15px;
             }
-            .item-details {
-                flex-direction: column;
-                gap: 5px;
-            }
-            .arrow-icon {
-                display: none;
+            .card-action-btn {
+                width: 100%;
+                text-align: center;
             }
         }
     </style>
@@ -233,55 +311,70 @@
 <body>
 
     <header>
-        <h1>Répertoire Professionnel d'Abidjan</h1>
-        <p>Trouvez rapidement les coordonnées des entreprises et institutions</p>
+        <h1>Annuaire d'Abidjan</h1>
+        <p>Le répertoire de référence des entreprises et services</p>
     </header>
 
-    <!-- Barre de recherche centrale -->
-    <div class="search-section">
-        <div class="search-box">
-            <input type="text" id="searchInput" placeholder="Rechercher par nom, quartier ou activité..." onkeyup="filterEtablissements()">
+    <!-- Section Recherche & Filtres -->
+    <div class="search-filters-wrapper">
+        <div class="search-card">
+            <input type="text" id="searchInput" class="main-search-input" placeholder="Que recherchez-vous ? (Nom d'entreprise, mot-clé...)" onkeyup="filtrerEtablissements()">
+            <div class="filters-row">
+                <select id="catFilter" class="filter-select" onchange="filtrerEtablissements()">
+                    <Tous les secteurs</option>
+                    <option value="BTP & Construction">🏗️ BTP & Construction</option>
+                    <option value="Industrie & Électricité">⚡ Industrie & Électricité</option>
+                    <option value="Finance & Assurances">🏦 Finance & Assurances</option>
+                    <option value="Services & Logistique">📦 Services & Logistique</option>
+                    <option value="Agro-alimentaire">🌾 Agro-alimentaire</option>
+                </select>
+                <select id="locFilter" class="filter-select" onchange="filtrerEtablissements()">
+                    <option value="">📍 Tous les quartiers</option>
+                    <option value="Le Plateau">Le Plateau</option>
+                    <option value="Cocody">Cocody</option>
+                    <option value="Marcory">Marcory</option>
+                    <option value="Treichville">Treichville</option>
+                    <option value="Yopougon">Yopougon</option>
+                    <option value="Port-Bouët">Port-Bouët</option>
+                </select>
+            </div>
         </div>
     </div>
 
+    <!-- Liste des Résultats -->
     <div class="container">
-        <div class="results-info" id="resultsCount"></div>
+        <div class="results-header">
+            <span id="resultsCount">Chargement...</span>
+        </div>
         <div class="directory-list" id="listContainer"></div>
     </div>
 
-    <!-- Fenêtre Pop-up d'informations -->
+    <!-- Fenêtre Modale (Pop-up) -->
     <div id="companyModal" class="modal">
         <div class="modal-content">
-            <span class="close-btn" onclick="closeModal()">&times;</span>
+            <div class="close-btn" onclick="closeModal()">&times;</div>
             <h2 id="modalTitle">Nom de l'établissement</h2>
-            <p class="modal-info"><strong>Localisation :</strong> <span id="modalLoc"></span></p>
-            <p class="modal-info"><strong>Téléphone :</strong> <span id="modalTel"></span></p>
-            <p class="modal-info"><strong>Descriptif :</strong> <br><span id="modalDesc"></span></p>
+            <div class="modal-details-group">
+                <div class="modal-row"><strong>Secteur :</strong> <span id="modalCat"></span></div>
+                <div class="modal-row"><strong>Localisation :</strong> <span id="modalLoc"></span></div>
+                <div class="modal-row"><strong>Téléphone :</strong> <span id="modalTel" style="color: #137333; font-weight: 600;"></span></div>
+            </div>
+            <div class="modal-desc-box" id="modalDesc">Descriptif de l'entreprise...</div>
         </div>
     </div>
 
     <script>
         const etablissements = [
-            { nom: "3B CONSTRUCTION", loc: "Cocody, Abidjan", tel: "+225 27 22 00 00 01", desc: "Entreprise spécialisée dans le bâtiment et les travaux publics (BTP)." },
-            { nom: "ABB CI", loc: "Treichville, Abidjan", tel: "+225 27 21 24 50 00", desc: "Spécialiste des technologies d'électricité, d'automatismes industriels et de réseaux." },
-            { nom: "ABIDJAN CABLES", loc: "Yopougon, Abidjan", tel: "+225 27 23 46 00 00", desc: "Unité industrielle de fabrication de câbles électriques et conducteurs." },
-            { nom: "ABIDJAN TERMINAL", loc: "Port-Bouët (Vridi), Abidjan", tel: "+225 27 21 21 23 00", desc: "Concessionnaire et opérateur du terminal à conteneurs du Port Autonome d'Abidjan." },
-            { nom: "AGRIVET", loc: "Marcory, Abidjan", tel: "+225 27 21 26 00 00", desc: "Entreprise active dans les industries agro-vétérinaires et la santé animale." },
-            { nom: "AIR LIQUIDE COTE D'IVOIRE", loc: "Yopougon (Zone Industrielle), Abidjan", tel: "+225 27 23 46 56 30", desc: "Production et commercialisation de gaz industriels et médicaux." },
-            { nom: "ALIOS FINANCE", loc: "Le Plateau, Abidjan", tel: "+225 27 20 21 30 00", desc: "Établissement financier spécialisé dans le crédit-bail et le financement des entreprises." },
-            { nom: "ATLANTIQUE PHARMA", loc: "Yopougon, Abidjan", tel: "+225 27 23 50 00 00", desc: "Industrie pharmaceutique locale dédiée à la production de médicaments." },
-            { nom: "AXA COTE D'IVOIRE", loc: "Le Plateau, Abidjan", tel: "+225 27 20 20 28 50", desc: "Compagnie d'assurances proposant des solutions de protection et de prévoyance." },
-            { nom: "BATIEC", loc: "Cocody, Abidjan", tel: "+225 27 22 40 00 00", desc: "Entreprise de construction, génie civil et BTP." },
-            { nom: "BERMABO", loc: "Anyama, Abidjan", tel: "+225 27 23 37 00 00", desc: "Industrie spécialisée dans le transformation et le travail du bois." },
-            { nom: "BERNABE COTE D'IVOIRE", loc: "Treichville, Abidjan", tel: "+225 27 21 21 69 00", desc: "Distribution de matériaux de construction, quincaillerie et outillage." },
-            { nom: "BICICI", loc: "Le Plateau, Abidjan", tel: "+225 27 20 20 16 16", desc: "Banque commerciale offrant des services bancaires complets." },
-            { nom: "BOLLORE AFRICA LOGISTICS / AGL", loc: "Port-Bouët, Abidjan", tel: "+225 27 21 22 71 00", desc: "Acteur de la logistique globale, du transport et de la manutention portuaire." },
-            { nom: "BOUYGUES BATIMENT INTERNATIONAL CI", loc: "Le Plateau, Abidjan", tel: "+225 27 20 30 00 00", desc: "Réalisation de grands projets de construction et d'infrastructures." },
-            { nom: "CACAO CITADELLE", loc: "Yopougon, Abidjan", tel: "+225 27 23 45 00 00", desc: "Unité de transformation et de valorisation du cacao." },
-            { nom: "CAFE CACAO CI", loc: "Le Plateau, Abidjan", tel: "+225 27 20 22 00 00", desc: "Société de négoce et d'exportation de matières premières agricoles." },
-            { nom: "CAMI COTE D'IVOIRE", loc: "Marcory, Abidjan", tel: "+225 27 21 25 00 00", desc: "Concessionnaire automobile et commercialisation de véhicules." },
-            { nom: "CFAO MOTORS CI", loc: "Treichville (VGE), Abidjan", tel: "+225 27 21 21 33 00", desc: "Distribution de véhicules neufs et pièces de rechange." },
-            { nom: "CIE (Compagnie Ivoirienne d'Électricité)", loc: "Treichville, Abidjan", tel: "+225 27 21 23 33 33", desc: "Production, transport et distribution d'électricité en Côte d'Ivoire." }
+            { nom: "3B CONSTRUCTION", cat: "BTP & Construction", loc: "Cocody, Abidjan", tel: "+225 27 22 00 00 01", desc: "Entreprise spécialisée dans le bâtiment, le génie civil et les travaux publics (BTP)." },
+            { nom: "ABB CI", cat: "Industrie & Électricité", loc: "Treichville, Abidjan", tel: "+225 27 21 24 50 00", desc: "Spécialiste des technologies d'électricité, d'automatismes industriels et de réseaux." },
+            { nom: "ABIDJAN CABLES", cat: "Industrie & Électricité", loc: "Yopougon, Abidjan", tel: "+225 27 23 46 00 00", desc: "Unité industrielle de fabrication de câbles électriques et conducteurs." },
+            { nom: "ABIDJAN TERMINAL", cat: "Services & Logistique", loc: "Port-Bouët (Vridi), Abidjan", tel: "+225 27 21 21 23 00", desc: "Concessionnaire et opérateur du terminal à conteneurs du Port Autonome d'Abidjan." },
+            { nom: "AGRIVET", cat: "Agro-alimentaire", loc: "Marcory, Abidjan", tel: "+225 27 21 26 00 00", desc: "Entreprise active dans les industries agro-vétérinaires et la santé animale." },
+            { nom: "ALIOS FINANCE", cat: "Finance & Assurances", loc: "Le Plateau, Abidjan", tel: "+225 27 20 21 30 00", desc: "Établissement financier spécialisé dans le crédit-bail et le financement des entreprises." },
+            { nom: "AXA COTE D'IVOIRE", cat: "Finance & Assurances", loc: "Le Plateau, Abidjan", tel: "+225 27 20 20 28 50", desc: "Compagnie d'assurances proposant des solutions de protection et de prévoyance." },
+            { nom: "BATIEC", cat: "BTP & Construction", loc: "Cocody, Abidjan", tel: "+225 27 22 40 00 00", desc: "Entreprise de construction, génie civil et gros œuvre." },
+            { nom: "BICICI", cat: "Finance & Assurances", loc: "Le Plateau, Abidjan", tel: "+225 27 20 20 16 16", desc: "Banque commerciale offrant des services bancaires complets aux particuliers et professionnels." },
+            { nom: "BOLLORE AFRICA LOGISTICS / AGL", cat: "Services & Logistique", loc: "Port-Bouët, Abidjan", tel: "+225 27 21 22 71 00", desc: "Acteur de la logistique globale, du transport et de la manutention portuaire." }
         ];
 
         function afficherListe(data) {
@@ -291,39 +384,51 @@
             
             countInfo.innerText = `${data.length} établissement(s) trouvé(s)`;
 
+            if (data.length === 0) {
+                container.innerHTML = '<div style="text-align:center; padding: 40px; color: #5f6368; background: white; border-radius: 12px; border: 1px solid var(--border-color);">Aucun établissement ne correspond à votre recherche.</div>';
+                return;
+            }
+
             data.forEach(item => {
-                const row = document.createElement('div');
-                row.className = 'directory-item';
-                row.onclick = () => openModal(item.nom, item.loc, item.tel, item.desc);
-                row.innerHTML = `
-                    <div class="item-main">
-                        <h3>${item.nom}</h3>
-                        <div class="item-details">
-                            <span class="item-location">📍 ${item.loc}</span>
-                            <span class="item-phone">📞 ${item.tel}</span>
+                const card = document.createElement('div');
+                card.className = 'directory-card';
+                card.onclick = () => openModal(item);
+                card.innerHTML = `
+                    <div class="card-left">
+                        <div class="card-badges">
+                            <span class="badge badge-cat">${item.cat}</span>
+                            <span class="badge badge-loc">${item.loc}</span>
                         </div>
+                        <h3>${item.nom}</h3>
+                        <div class="card-phone">📞 ${item.tel}</div>
                     </div>
-                    <div class="arrow-icon">&#10095;</div>
+                    <button class="card-action-btn">Voir détails</button>
                 `;
-                container.appendChild(row);
+                container.appendChild(card);
             });
         }
 
-        function filterEtablissements() {
+        function filtrerEtablissements() {
             const query = document.getElementById('searchInput').value.toLowerCase();
-            const filtered = etablissements.filter(item => 
-                item.nom.toLowerCase().includes(query) || 
-                item.loc.toLowerCase().includes(query) || 
-                item.desc.toLowerCase().includes(query)
-            );
+            const selectedCat = document.getElementById('catFilter').value;
+            const selectedLoc = document.getElementById('locFilter').value;
+
+            const filtered = etablissements.filter(item => {
+                const matchQuery = item.nom.toLowerCase().includes(query) || item.desc.toLowerCase().includes(query);
+                const matchCat = selectedCat === "" || item.cat === selectedCat;
+                const matchLoc = selectedLoc === "" || item.loc.includes(selectedLoc);
+                return matchQuery && matchCat && matchLoc;
+            });
+
             afficherListe(filtered);
         }
 
-        function openModal(name, loc, tel, desc) {
-            document.getElementById('modalTitle').innerText = name;
-            document.getElementById('modalLoc').innerText = loc;
-            document.getElementById('modalTel').innerText = tel;
-            document.getElementById('modalDesc').innerText = desc;
+        function openModal(item) {
+            document.getElementById('modalTitle').innerText = item.nom;
+            document.getElementById('modalCat').innerText = item.cat;
+            document.getElementById('modalLoc').innerText = item.loc;
+            document.getElementById('modalTel').innerText = item.tel;
+            document.getElementById('modalDesc').innerText = item.desc;
             document.getElementById('companyModal').style.display = 'flex';
         }
 
@@ -332,13 +437,13 @@
         }
 
         window.onclick = function(event) {
-            var modal = document.getElementById('companyModal');
-            if (event.target == modal) {
+            const modal = document.getElementById('companyModal');
+            if (event.target === modal) {
                 modal.style.display = 'none';
             }
         }
 
-        // Initialisation de l'affichage
+        // Initialisation de l'affichage au chargement
         afficherListe(etablissements);
     </script>
 
