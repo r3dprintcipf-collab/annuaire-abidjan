@@ -78,7 +78,7 @@
         .card h3 { margin: 0 0 8px 0; color: var(--text-main); font-size: 1.25rem; font-weight: 600; }
         .card p { margin: 0; font-size: 14px; color: var(--text-muted); }
 
-        /* Vue Établissements */
+        /* Vue Établissements / Résultats de recherche */
         #etablissements-section { display: none; }
         .nav-bar { display: flex; align-items: center; justify-content: space-between; margin-bottom: 30px; }
         .btn-retour { 
@@ -145,7 +145,7 @@
         <h1>Annuaire Abidjan</h1>
         <p>Trouvez les meilleurs commerces, entreprises et services de la ville</p>
         <div class="search-container">
-            <input type="text" class="search-box" placeholder="Rechercher un commerce, un service, une commune...">
+            <input type="text" id="search-input" class="search-box" placeholder="Rechercher un commerce, un service, une commune..." oninput="filtrerRecherche()">
         </div>
     </header>
 
@@ -167,26 +167,22 @@
         let dataCategories = [];
         let dataEtablissements = [];
 
-        fetch('categories.json')
-            .then(res => res.json())
-            .then(data => {
-                dataCategories = data.categories;
-                afficherCategories();
-            });
+        Promise.all([
+            fetch('categories.json').then(res => res.json()),
+            fetch('etablissements.json').then(res => res.json())
+        ]).then(([catData, etabData]) => {
+            dataCategories = catData.categories;
+            dataEtablissements = etabData;
+            afficherCategories(dataCategories);
+        });
 
-        fetch('etablissements.json')
-            .then(res => res.json())
-            .then(data => {
-                dataEtablissements = data;
-            });
-
-        function afficherCategories() {
+        function afficherCategories(categories) {
             const container = document.getElementById('categories-container');
             container.innerHTML = '';
-            dataCategories.forEach(cat => {
+            categories.forEach(cat => {
                 let card = document.createElement('div');
                 card.className = 'card';
-                card.onclick = () => afficherEtablissements(cat.id, cat.nom);
+                card.onclick = () => afficherEtablissementsParCategorie(cat.id, cat.nom);
                 card.innerHTML = `
                     <h3>${cat.nom}</h3>
                     <p>${cat.sous_categories.length} sous-catégories disponibles</p>
@@ -195,18 +191,21 @@
             });
         }
 
-        function afficherEtablissements(categorieId, categorieNom) {
+        function afficherEtablissementsParCategorie(categorieId, categorieNom) {
             document.getElementById('categories-container').style.display = 'none';
             document.getElementById('etablissements-section').style.display = 'block';
             document.getElementById('titre-categorie-active').innerText = categorieNom;
 
+            const filtrés = dataEtablissements.filter(e => e.categorie_id === categorieId);
+            afficherListeEtablissements(filtrés);
+        }
+
+        function afficherListeEtablissements(filtrés) {
             const liste = document.getElementById('liste-etablissements');
             liste.innerHTML = '';
 
-            const filtrés = dataEtablissements.filter(e => e.categorie_id === categorieId);
-
             if (filtrés.length === 0) {
-                liste.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: #64748b; padding: 40px 0;">Aucun établissement référencé dans cette catégorie pour le moment.</p>';
+                liste.innerHTML = '<p style="grid-column: 1/-1; text-align:center; color: var(--text-muted); padding: 40px 0;">Aucun établissement trouvé.</p>';
                 return;
             }
 
@@ -217,7 +216,7 @@
                         <div>
                             <h4>${e.nom}</h4>
                             <span class="badge">${e.sous_categorie}</span>
-                            <p>📍 <strong>Commune :</strong> ${e.commune} <br><span style="color:#94a3b8">${e.adresse}</span></p>
+                            <p>📍 <strong>Commune :</strong> ${e.commune} <br><span style="color:var(--text-muted)">${e.adresse}</span></p>
                             <p>📞 <strong>Tél :</strong> ${e.telephone}</p>
                         </div>
                         ${btnWhatsApp}
@@ -226,7 +225,32 @@
             });
         }
 
+        function filtrerRecherche() {
+            const query = document.getElementById('search-input').value.toLowerCase().trim();
+            
+            if (query === '') {
+                retourCategories();
+                return;
+            }
+
+            // Basculer sur la vue des résultats
+            document.getElementById('categories-container').style.display = 'none';
+            document.getElementById('etablissements-section').style.display = 'block';
+            document.getElementById('titre-categorie-active').innerText = `Résultats pour "${query}"`;
+
+            // Filtrer dans les établissements par nom, commune ou sous-catégorie
+            const resultats = dataEtablissements.filter(e => 
+                e.nom.toLowerCase().includes(query) ||
+                e.commune.toLowerCase().includes(query) ||
+                e.sous_categorie.toLowerCase().includes(query) ||
+                e.adresse.toLowerCase().includes(query)
+            );
+
+            afficherListeEtablissements(resultats);
+        }
+
         function retourCategories() {
+            document.getElementById('search-input').value = '';
             document.getElementById('categories-container').style.display = 'grid';
             document.getElementById('etablissements-section').style.display = 'none';
         }
