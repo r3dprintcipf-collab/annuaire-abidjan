@@ -9,6 +9,121 @@
         header { text-align: center; margin-bottom: 30px; }
         h1 { color: #0284c7; }
         .search-box { width: 100%; max-width: 500px; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 0 auto 20px auto; }
+        
+        /* Grille des catégories */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
+        .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); cursor: pointer; transition: transform 0.2s; }
+        .card:hover { transform: translateY(-5px); border-bottom: 3px solid #0284c7; }
+        .card h3 { margin-top: 0; color: #0f172a; }
+        
+        /* Liste des établissements */
+        #etablissements-container { display: none; max-width: 800px; margin: 0 auto; }
+        .btn-retour { background: #0284c7; color: white; border: none; padding: 10px 15px; border-radius: 5px; cursor: pointer; margin-bottom: 20px; font-size: 14px; }
+        .etablissement-card { background: white; padding: 15px; border-radius: 8px; margin-bottom: 15px; border-left: 4px solid #0284c7; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
+        .etablissement-card h4 { margin: 0 0 10px 0; color: #0f172a; font-size: 18px; }
+        .etablissement-card p { margin: 5px 0; font-size: 14px; color: #555; }
+        .badge { background: #e0f2fe; color: #0369a1; padding: 3px 8px; border-radius: 12px; font-size: 12px; display: inline-block; margin-bottom: 10px; }
+        .btn-whatsapp { display: inline-block; background: #25D366; color: white; padding: 8px 12px; text-decoration: none; border-radius: 5px; font-size: 13px; margin-top: 10px; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>Annuaire d'Abidjan</h1>
+        <p>Trouvez tous les commerces et services de la ville en un clic</p>
+        <input type="text" class="search-box" placeholder="Que recherchez-vous ? (ex: quincaillerie, Marcory...)">
+    </header>
+
+    <!-- Vue 1 : Les Catégories -->
+    <main class="grid" id="categories-container"></main>
+
+    <!-- Vue 2 : Les Établissements -->
+    <section id="etablissements-container">
+        <button class="btn-retour" onclick="retourCategories()">← Retour aux catégories</button>
+        <h2 id="titre-categorie-active">Établissements</h2>
+        <div id="liste-etablissements"></div>
+    </section>
+
+    <script>
+        let dataCategories = [];
+        let dataEtablissements = [];
+
+        // 1. Charger les catégories
+        fetch('categories.json')
+            .then(res => res.json())
+            .then(data => {
+                dataCategories = data.categories;
+                afficherCategories();
+            });
+
+        // 2. Charger les établissements
+        fetch('etablissements.json')
+            .then(res => res.json())
+            .then(data => {
+                dataEtablissements = data;
+            });
+
+        function afficherCategories() {
+            const container = document.getElementById('categories-container');
+            container.innerHTML = '';
+            dataCategories.forEach(cat => {
+                let card = document.createElement('div');
+                card.className = 'card';
+                card.onclick = () => afficherEtablissements(cat.id, cat.nom);
+                card.innerHTML = `<h3>${cat.nom}</h3><p style="font-size:13px; color:#666;">Cliquez pour voir les adresses</p>`;
+                container.appendChild(card);
+            });
+        }
+
+        function afficherEtablissements(categorieId, categorieNom) {
+            // Masquer catégories, afficher établissements
+            document.getElementById('categories-container').style.display = 'none';
+            document.getElementById('etablissements-container').style.display = 'block';
+            document.getElementById('titre-categorie-active').innerText = categorieNom;
+
+            const liste = document.getElementById('liste-etablissements');
+            liste.innerHTML = '';
+
+            // Filtrer les établissements selon la catégorie cliquée
+            const filtrés = dataEtablissements.filter(e => e.categorie_id === categorieId);
+
+            if (filtrés.length === 0) {
+                liste.innerHTML = '<p>Aucun établissement référencé dans cette catégorie pour le moment.</p>';
+                return;
+            }
+
+            filtrés.forEach(e => {
+                let btnWhatsApp = e.whatsapp ? `<a href="https://wa.me/${e.whatsapp}" target="_blank" class="btn-whatsapp">WhatsApp</a>` : '';
+                liste.innerHTML += `
+                    <div class="etablissement-card">
+                        <h4>${e.nom}</h4>
+                        <span class="badge">${e.sous_categorie}</span>
+                        <p>📍 <strong>Commune :</strong> ${e.commune} - ${e.adresse}</p>
+                        <p>📞 <strong>Contact :</strong> ${e.telephone}</p>
+                        ${btnWhatsApp}
+                    </div>
+                `;
+            });
+        }
+
+        function retourCategories() {
+            document.getElementById('categories-container').style.display = 'grid';
+            document.getElementById('etablissements-container').style.display = 'none';
+        }
+    </script>
+
+</body>
+</html><!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Annuaire Abidjan - Établissements et Commerces</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 0; padding: 20px; background: #f4f7f6; color: #333; }
+        header { text-align: center; margin-bottom: 30px; }
+        h1 { color: #0284c7; }
+        .search-box { width: 100%; max-width: 500px; padding: 12px; font-size: 16px; border: 1px solid #ccc; border-radius: 8px; display: block; margin: 0 auto 20px auto; }
         .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 20px; max-width: 1000px; margin: 0 auto; }
         .card { background: white; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.05); }
         .card h3 { margin-top: 0; color: #0f172a; }
